@@ -552,7 +552,6 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
     <p class="sub">Quatro cabanas no alto da serra para respirar fundo, descansar e ir mais devagar.</p>
     <div class="acoes">
       <a class="btn" href="#cabanas">Escolher minha cabana</a>
-      <a class="btn ghost" href="#detalhe-cabana">Ver Cabana Lírio</a>
     </div>
   </div>
   <div class="rolar-dica" aria-hidden="true">Role para explorar <i></i></div>
@@ -704,6 +703,9 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 /* =====================================================
    CONFIGURAÇÃO DAS 4 CABANAS: ajuste aqui
    ===================================================== */
+const PASTA_FOTOS = "fotos/";
+const FOTO_CAPA_NOME = "Principal";
+
 const CABANAS = [
   {
     id: "lirio",
@@ -711,11 +713,10 @@ const CABANAS = [
     nome: "Cabana Lírio",
     destaqueCurto: "No mesmo endereço na serra em Poços de Caldas, com dias calmos e vista aberta.",
     linkAirbnb: "https://www.airbnb.com.br/rooms/1587810535744736322",
-    pasta: "fotos/",
+    pasta: PASTA_FOTOS,
     prefixo: "Lirio ",
     total: 23,
     extPadrao: "avif",
-    extras: { 5: ["jpeg", "jpg"], 16: ["webp"] },
     fotoCard: 1,
     fotoFinal: 4,
     capitulos: [
@@ -755,11 +756,10 @@ const CABANAS = [
     nome: "Cabana Fênix",
     destaqueCurto: "Ao lado das demais na serra em Poços de Caldas, com clima calmo, vista aberta e acesso asfaltado.",
     linkAirbnb: "https://www.airbnb.com.br/rooms/1312368007671359221?adults=1&s=67&unique_share_id=dfc90207-41d7-4e67-a5c5-f715ebb5c946",
-    pasta: "fotos/",
+    pasta: PASTA_FOTOS,
     prefixo: "Fenix ",
     total: 35,
     extPadrao: "avif",
-    extras: { 1: ["webp"], 3: ["webp"], 7: ["jpeg", "jpg"], 19: ["jpeg", "jpg"], 32: ["jpeg", "jpg"] },
     fotoCard: 1,
     fotoFinal: 29,
     capitulos: [
@@ -788,22 +788,21 @@ const CABANAS = [
         foto: 18,
         etiqueta: "04 · Fogueira e banheira SPA",
         titulo: "Noites na serra com fogueira e banheira SPA",
-        texto: "Relaxe na banheira SPA e aproveite o clima da fogueira na serra.",
+        texto: "Relaxe na banheira SPA e aproveite o clima da fogueira na serra, com o mesmo cuidado e hospitalidade de Rogerio e Talita em Poços de Caldas.",
         pill: "Fogueira + banheira SPA"
       }
     ]
   },
   {
-    id: "cabana-3",
+    id: "lavanda",
     etiqueta: "Cabana 03",
-    nome: "Cabana 3",
+    nome: "Cabana Lavanda",
     destaqueCurto: "No mesmo local na serra em Poços de Caldas, ao lado das demais cabanas TripVila.",
-    linkAirbnb: "https://www.airbnb.com.br/",
-    pasta: "fotos/",
-    prefixo: "Cabana 3 ",
+    linkAirbnb: "https://www.airbnb.com.br/rooms/1115254946298473107?adults=1&s=67&unique_share_id=1e317f1f-3d8c-4413-a12f-140bddeda427",
+    pasta: PASTA_FOTOS,
+    prefixo: "Lavanda ",
     total: 10,
     extPadrao: "avif",
-    extras: {},
     fotoCard: 1,
     fotoFinal: 1,
     capitulos: [
@@ -843,11 +842,10 @@ const CABANAS = [
     nome: "Cabana Pinheiros",
     destaqueCurto: "Ao lado das demais na serra em Poços de Caldas, com clima calmo e acesso asfaltado.",
     linkAirbnb: "https://www.airbnb.com.br/rooms/1166711392423270821?adults=1&s=67&unique_share_id=600552a0-68e8-4c75-9043-041dd55a23d1",
-    pasta: "fotos/",
+    pasta: PASTA_FOTOS,
     prefixo: "Pinheiros ",
     total: 28,
     extPadrao: "avif",
-    extras: { 13: ["webp"], 21: ["webp"] },
     fotoCard: 1,
     fotoFinal: 2,
     capitulos: [
@@ -887,14 +885,14 @@ const TALVEZ = ["avif", "webp", "jpeg", "jpg", "png"];
 const VISIVEIS_INICIO = 9;
 /* ===================================================== */
 
-function candidatosCabana(cab, n){
-  const primeiro = (cab.extras && cab.extras[n]) || [cab.extPadrao || "avif"];
+function candidatosArquivo(pasta, nomeBase, extPadrao){
+  const primeiro = [extPadrao || "avif"];
   const resto = TALVEZ.filter(e => !primeiro.includes(e));
-  return [...primeiro, ...resto].map(e => cab.pasta + encodeURIComponent(cab.prefixo + n) + "." + e);
+  return [...primeiro, ...resto].map(e => pasta + encodeURIComponent(nomeBase) + "." + e);
 }
 
-function carregarCabana(img, cab, n, onSrc, aoFalhar){
-  const c = candidatosCabana(cab, n);
+function carregarArquivo(img, pasta, nomeBase, extPadrao, onSrc, aoFalhar){
+  const c = candidatosArquivo(pasta, nomeBase, extPadrao);
   let k = 0;
   img.onerror = () => {
     k++;
@@ -907,6 +905,14 @@ function carregarCabana(img, cab, n, onSrc, aoFalhar){
   };
   img.src = c[0];
   if (onSrc) onSrc(c[0]);
+}
+
+function candidatosCabana(cab, n){
+  return candidatosArquivo(cab.pasta, cab.prefixo + n, cab.extPadrao);
+}
+
+function carregarCabana(img, cab, n, onSrc, aoFalhar){
+  carregarArquivo(img, cab.pasta, cab.prefixo + n, cab.extPadrao, onSrc, aoFalhar);
 }
 
 /* 1. MUDANÇA DE ATMOSFERA DO SITE CONFORME O SCROLL */
@@ -994,8 +1000,8 @@ function atualizarScroll(){
 window.addEventListener("scroll", atualizarScroll, { passive: true });
 atualizarScroll();
 
-/* Foto inicial do Hero (Cabana Lírio foto 1) */
-carregarCabana(heroImg, CABANAS[0], 1);
+/* Foto de capa do Hero ("Principal") */
+carregarArquivo(heroImg, PASTA_FOTOS, FOTO_CAPA_NOME, CABANAS[0].extPadrao);
 
 /* 4. RENDERIZAÇÃO DAS 4 CABANAS E DA CABANA ATIVA */
 const cabanasGrid = document.getElementById("cabanasGrid");
