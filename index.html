@@ -1,315 +1,358 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lírio — Galeria & Reserva Oficial</title>
-  <meta name="description" content="Explore todas as fotos e detalhes do nosso espaço antes de garantir sua reserva oficial no Airbnb." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabana Lírio TripVila · Poços de Caldas</title>
+<meta name="description" content="Cabana com banheira de hidromassagem, rede e vista para a serra em Poços de Caldas (MG). Café incluso. Nota 4,81 no Airbnb.">
+<meta property="og:title" content="Cabana Lírio TripVila · Poços de Caldas">
+<meta property="og:description" content="Hidromassagem, rede e vista para a serra. Café incluso.">
+<meta property="og:type" content="website">
+<!-- Depois de publicar, troque pela URL completa da sua foto 1 para a prévia no WhatsApp: -->
+<meta property="og:image" content="fotos/1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#13211a; --musgo:#2c4636; --bruma:#e8eee8; --papel:#f6f8f5;
+  --brasa:#e3a24f; --texto:#1c2a22; --suave:#5b6b61;
+  --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--texto);background:var(--papel);line-height:1.6;font-size:17px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:clamp(56px,9vw,112px) 0}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.1;margin-bottom:.6em;max-width:18ch}
+p{max-width:62ch}
 
-  <!-- Fontes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+.btn{display:inline-block;background:var(--brasa);color:#1a1208;font-weight:700;padding:16px 30px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:#efb460;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            sand: '#F7F5F0',
-            charcoal: '#1C1B19',
-            terracotta: '#B85D3B',
-            airbnb: '#FF385C',
-          }
-        }
-      }
-    }
-  </script>
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--noite);padding:0 0 clamp(40px,8vw,80px)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,33,26,.35) 0%,rgba(19,33,26,.1) 35%,rgba(19,33,26,.88) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3.4rem,13vw,9rem);line-height:.92;letter-spacing:-.03em;animation:subir 1s .2s both}
+.hero .sub{font-size:clamp(1.1rem,2.4vw,1.5rem);max-width:30ch;margin:20px 0 30px;animation:subir 1s .45s both}
+.hero .acoes{display:flex;gap:14px;flex-wrap:wrap;animation:subir 1s .7s both}
+.selos{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;animation:subir 1s .1s both}
+.selos span{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:7px 15px;border-radius:999px;font-size:.9rem;font-weight:500}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* FAIXA */
+.faixa{background:var(--noite);color:#fff;padding:26px 0}
+.faixa ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between}
+.faixa li{font-weight:500;display:flex;align-items:center;gap:10px}
+.faixa svg{width:22px;height:22px;stroke:var(--brasa);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* GALERIA */
+.galeria-topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.mosaico{columns:3 260px;column-gap:14px}
+.mosaico button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:var(--bruma);border-radius:14px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.mosaico img{width:100%;height:auto;transition:transform .5s}
+.mosaico button:hover img{transform:scale(1.05)}
+.mosaico button.oculta{display:none}
+.mais{text-align:center;margin-top:20px}
+.mais .btn{background:var(--noite);color:#fff}
+.mais .btn:hover{background:var(--musgo)}
+
+/* EXPERIÊNCIA */
+.exp{background:var(--bruma)}
+.exp .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}
+.exp h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:8px;line-height:1.2}
+.exp .trio>div{border-top:3px solid var(--brasa);padding-top:18px}
+
+/* COMODIDADES */
+.coms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:30px;list-style:none}
+.coms li{background:#fff;border:1px solid #dbe4dc;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px;font-weight:500}
+.coms svg{width:22px;height:22px;stroke:var(--musgo);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* AVALIAÇÕES */
+.aval{background:var(--noite);color:#fff}
+.aval .grade{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:center}
+.nota{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,16vw,10rem);line-height:.9;color:var(--brasa)}
+.aval .pref{margin-top:14px;font-weight:500}
+.barras{display:grid;gap:14px}
+.barra{display:grid;grid-template-columns:150px 1fr 36px;gap:14px;align-items:center;font-size:.95rem}
+.barra i{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
+.barra i b{display:block;height:100%;width:0;background:var(--brasa);border-radius:8px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.chips span{border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;font-size:.92rem}
+
+/* ANFITRIÃO / LOCAL */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
+.card-host{background:#fff;border:1px solid #dbe4dc;border-radius:18px;padding:28px}
+.card-host h3{font-family:var(--serif);font-size:1.6rem;margin-bottom:6px}
+.card-host dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:16px}
+.card-host dt{color:var(--suave)}
+.card-host dd{font-weight:700}
+
+/* CTA FINAL */
+.final{position:relative;color:#fff;text-align:center;background:var(--musgo);overflow:hidden}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.final .wrap{position:relative}
+.final h2{margin-inline:auto;max-width:16ch}
+.final p{margin:0 auto 30px}
+footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;padding:26px 0 90px;text-align:center}
+
+/* FLUTUANTE */
+.flutua{position:fixed;right:16px;bottom:16px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+.flutua.on{opacity:1;pointer-events:auto;transform:none}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(8,14,10,.96);z-index:100;display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:6px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:16px;right:16px}.lb .p{left:14px;top:50%}.lb .n{right:14px;top:50%}
+.lb .cont{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem;opacity:.8}
+
+@media(max-width:760px){
+  .aval .grade,.duo{grid-template-columns:1fr}
+  .barra{grid-template-columns:120px 1fr 34px}
+  .mosaico{columns:2 140px;column-gap:10px}
+  .mosaico button{margin-bottom:10px;border-radius:10px}
+  .lb .p,.lb .n{top:auto;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="bg-sand text-charcoal font-sans antialiased selection:bg-terracotta selection:text-white">
+<body>
 
-  <!-- BARRA SUPERIOR FIXA -->
-  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-charcoal/85 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-serif text-2xl tracking-wide text-white">
-        Espaço Lírio
-      </a>
-      <nav class="hidden md:flex items-center gap-8 text-sm text-white/80">
-        <a href="#experiencia" class="hover:text-white transition">O Espaço</a>
-        <a href="#galeria" class="hover:text-white transition">Galeria (23 fotos)</a>
-        <a href="#comodidades" class="hover:text-white transition">Diferenciais</a>
-      </nav>
-      <a href="https://www.airbnb.com.br/rooms/1587810535744736322"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="bg-airbnb hover:bg-[#e02d4f] text-white text-sm font-medium px-5 py-2 rounded-full transition shadow-sm">
-        Reservar no Airbnb
-      </a>
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <img id="heroImg" src="" alt="Cabana Lírio com vista para a serra de Poços de Caldas">
+  <div class="wrap">
+    <div class="selos"><span>★ 4,81 no Airbnb</span><span>Superhost</span><span>Café incluso</span></div>
+    <h1>Cabana<br>Lírio</h1>
+    <p class="sub">Banheira SPA, rede e uma vista que silencia. Alto da serra, Poços de Caldas.</p>
+    <div class="acoes">
+      <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
+      <a class="btn ghost" href="#galeria">Ver as fotos</a>
     </div>
-  </header>
-
-  <!-- HERO SECTION (USA AUTOMATICAMENTE Lirio 1.avif) -->
-  <section class="relative min-h-screen flex items-center justify-center text-center px-6 pt-16 overflow-hidden bg-charcoal">
-    <img id="hero-img"
-         src="fotos/Lirio 1.avif"
-         alt="Foto principal da hospedagem"
-         class="absolute inset-0 w-full h-full object-cover object-center scale-105" />
-    <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-charcoal"></div>
-
-    <div class="relative z-10 max-w-3xl mx-auto text-white space-y-6">
-      <span class="inline-block uppercase tracking-[0.25em] text-xs text-white/85 border border-white/25 px-4 py-1.5 rounded-full">
-        Hospedagem Exclusiva
-      </span>
-      <h1 class="font-serif text-5xl md:text-7xl leading-tight font-medium">
-        Desacelere e viva dias inesquecíveis
-      </h1>
-      <p class="text-base md:text-lg text-white/85 max-w-xl mx-auto font-light leading-relaxed">
-        Conheça cada ambiente através das nossas 23 fotos reais antes de acessar o calendário oficial no Airbnb.
-      </p>
-      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#galeria"
-           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-charcoal font-medium text-sm hover:bg-sand transition">
-          Ver todas as 23 fotos
-        </a>
-        <a href="https://www.airbnb.com.br/rooms/1587810535744736322"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-airbnb text-white font-medium text-sm hover:bg-[#e02d4f] transition shadow-lg">
-          Ver datas no Airbnb →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEÇÃO EDITORIAL (USA AUTOMATICAMENTE Lirio 2.avif) -->
-  <section id="experiencia" class="py-24 px-6 max-w-6xl mx-auto">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <div class="space-y-6">
-        <p class="uppercase tracking-[0.2em] text-xs text-terracotta font-semibold">A Experiência</p>
-        <h2 class="font-serif text-4xl md:text-5xl leading-tight">
-          Cada detalhe preparado para receber você.
-        </h2>
-        <p class="text-charcoal/75 leading-relaxed">
-          Ambientes pensados para unir praticidade, conforto e bem-estar. Navegue pelas fotos abaixo para conhecer cada canto do imóvel exatamente como ele é.
-        </p>
-        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-charcoal/10">
-          <div>
-            <span class="font-serif text-3xl text-charcoal block">23</span>
-            <span class="text-xs text-charcoal/60">Fotos reais do espaço</span>
-          </div>
-          <div>
-            <span class="font-serif text-3xl text-charcoal block">100%</span>
-            <span class="text-xs text-charcoal/60">Privacidade e conforto</span>
-          </div>
-          <div>
-            <span class="font-serif text-3xl text-charcoal block">Airbnb</span>
-            <span class="text-xs text-charcoal/60">Reserva segura</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="relative cursor-pointer group" onclick="openLightbox(1)">
-        <img id="feature-img"
-             src="fotos/Lirio 2.avif"
-             alt="Destaque do ambiente"
-             class="rounded-2xl shadow-xl w-full h-[460px] object-cover group-hover:scale-[1.01] transition duration-500" />
-        <span class="absolute bottom-4 right-4 bg-black/65 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur-sm">
-          Ampliar foto
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALERIA COMPLETA DAS 23 FOTOS -->
-  <section id="galeria" class="py-20 px-6 bg-white">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-        <div>
-          <p class="uppercase tracking-[0.2em] text-xs text-terracotta font-semibold mb-2">Tour Completo</p>
-          <h2 class="font-serif text-4xl md:text-5xl">Galeria do Imóvel</h2>
-        </div>
-        <p class="text-sm text-charcoal/65">Clique em qualquer imagem para abrir em tela cheia e navegar.</p>
-      </div>
-
-      <!-- Grade preenchida automaticamente via JavaScript -->
-      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </div>
-  </section>
-
-  <!-- DIFERENCIAIS -->
-  <section id="comodidades" class="py-20 px-6 max-w-6xl mx-auto">
-    <div class="text-center max-w-xl mx-auto mb-14">
-      <p class="uppercase tracking-[0.2em] text-xs text-terracotta font-semibold mb-2">Comodidades</p>
-      <h2 class="font-serif text-4xl">Tudo pronto para sua estadia</h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
-        <h3 class="font-semibold text-base mb-2">Check-in descomplicado</h3>
-        <p class="text-sm text-charcoal/70 leading-relaxed">Chegada prática e instruções detalhadas enviadas pelo Airbnb antes da viagem.</p>
-      </div>
-      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
-        <h3 class="font-semibold text-base mb-2">Espaço Completo</h3>
-        <p class="text-sm text-charcoal/70 leading-relaxed">Ambientes equipados para você aproveitar sua estadia sem preocupações.</p>
-      </div>
-      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
-        <h3 class="font-semibold text-base mb-2">Enxoval Preparado</h3>
-        <p class="text-sm text-charcoal/70 leading-relaxed">Roupas de cama e banho limpas e organizadas para o seu descanso.</p>
-      </div>
-      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
-        <h3 class="font-semibold text-base mb-2">Reserva Garantida</h3>
-        <p class="text-sm text-charcoal/70 leading-relaxed">Pagamento protegido e suporte completo diretamente pela plataforma Airbnb.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAMADA FINAL PARA O AIRBNB -->
-  <section class="py-24 px-6 bg-charcoal text-white text-center">
-    <div class="max-w-2xl mx-auto space-y-6">
-      <span class="uppercase tracking-[0.25em] text-xs text-white/60">Próximo Passo</span>
-      <h2 class="font-serif text-4xl md:text-5xl leading-tight">
-        Gostou do espaço? Confira as datas disponíveis
-      </h2>
-      <p class="text-white/75 text-sm md:text-base leading-relaxed">
-        Valores atualizados, regras da casa e reserva imediata estão disponíveis no anúncio oficial do Airbnb.
-      </p>
-      <div class="pt-4">
-        <a href="https://www.airbnb.com.br/rooms/1587810535744736322"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 bg-airbnb hover:bg-[#e02d4f] text-white font-medium px-9 py-4 rounded-full text-base transition shadow-xl">
-          Ir para o anúncio oficial no Airbnb
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- RODAPÉ -->
-  <footer class="bg-charcoal border-t border-white/10 py-8 px-6 text-center text-xs text-white/50">
-    <p>© 2026 — Galeria de apresentação. Reservas realizadas oficialmente pelo Airbnb.</p>
-  </footer>
-
-  <!-- LIGHTBOX COM NAVEGAÇÃO ENTRE AS 23 FOTOS -->
-  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4" onclick="closeLightbox()">
-    <button onclick="closeLightbox()" aria-label="Fechar" class="absolute top-5 right-6 text-white/80 hover:text-white text-4xl font-light">&times;</button>
-
-    <button onclick="event.stopPropagation(); changePhoto(-1)" aria-label="Foto anterior"
-            class="absolute left-4 md:left-8 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 w-12 h-12 rounded-full flex items-center justify-center text-2xl transition">
-      ‹
-    </button>
-
-    <div class="max-w-5xl w-full text-center" onclick="event.stopPropagation()">
-      <img id="lightbox-img" src="" alt="" class="max-h-[82vh] mx-auto rounded-lg shadow-2xl select-none" />
-      <p id="lightbox-counter" class="text-white/75 text-sm mt-4 tracking-wider"></p>
-    </div>
-
-    <button onclick="event.stopPropagation(); changePhoto(1)" aria-label="Próxima foto"
-            class="absolute right-4 md:right-8 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 w-12 h-12 rounded-full flex items-center justify-center text-2xl transition">
-      ›
-    </button>
   </div>
+</header>
 
-  <!-- SCRIPT CONFIGURADO COM OS NOMES E EXTENSÕES EXATOS DA SUA PASTA -->
-  <script>
-    const PASTA = 'fotos/'; // Se colocar as imagens na mesma pasta do index.html, deixe ''
+<!-- ===== FAIXA ===== -->
+<div class="faixa">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Hidromassagem</li>
+      <li><svg viewBox="0 0 24 24"><path d="m3 19 6-10 4 6 3-4 5 8z"/></svg>Vista da serra</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2"/></svg>Café incluso</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita pets</li>
+      <li><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>Wi-Fi</li>
+    </ul>
+  </div>
+</div>
 
-    // Lista exata conforme o print (AVIF, JPEG na 5 e WEBP na 16)
-    const arquivos = [
-      'Lirio 1.avif',
-      'Lirio 2.avif',
-      'Lirio 3.avif',
-      'Lirio 4.avif',
-      'Lirio 5.jpeg',
-      'Lirio 6.avif',
-      'Lirio 7.avif',
-      'Lirio 8.avif',
-      'Lirio 9.avif',
-      'Lirio 10.avif',
-      'Lirio 11.avif',
-      'Lirio 12.avif',
-      'Lirio 13.avif',
-      'Lirio 14.avif',
-      'Lirio 15.avif',
-      'Lirio 16.webp',
-      'Lirio 17.avif',
-      'Lirio 18.avif',
-      'Lirio 19.avif',
-      'Lirio 20.avif',
-      'Lirio 21.avif',
-      'Lirio 22.avif',
-      'Lirio 23.avif'
-    ];
+<!-- ===== GALERIA ===== -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="galeria-topo">
+      <h2>Veja o lugar antes de chegar</h2>
+      <p style="color:var(--suave)">Toque em qualquer foto para ampliar.</p>
+    </div>
+    <div class="mosaico" id="mosaico"></div>
+    <div class="mais"><button class="btn" id="maisBtn" type="button">Mostrar todas as fotos</button></div>
+  </div>
+</section>
 
-    // Monta o caminho seguro (tratando o espaço em "Lirio X")
-    const fotos = arquivos.map(nome => encodeURI(PASTA + nome));
+<!-- ===== EXPERIÊNCIA ===== -->
+<section class="exp">
+  <div class="wrap">
+    <h2>Um refúgio no alto da serra</h2>
+    <p>A cabana fica a 13 km do centro de Poços de Caldas, com acesso todo asfaltado. Perto o bastante para ir à cidade, longe o bastante para ouvir o silêncio.</p>
+    <div class="trio">
+      <div><h3>Banheira SPA com vista</h3><p>Relaxe na hidromassagem olhando para a montanha, ou balance na rede ao fim da tarde.</p></div>
+      <div><h3>Espaço para ficar</h3><p>Ambiente integrado, quarto com cama queen, ar-condicionado e uma ampla área externa.</p></div>
+      <div><h3>Cozinha completa e café incluso</h3><p>Cozinhe o que quiser e comece o dia com o café da manhã da casa.</p></div>
+    </div>
+  </div>
+</section>
 
-    // Define capa (Lirio 1) e destaque (Lirio 2)
-    document.getElementById('hero-img').src = fotos[0];
-    document.getElementById('feature-img').src = fotos[1];
+<!-- ===== COMODIDADES ===== -->
+<section>
+  <div class="wrap">
+    <h2>O que a cabana oferece</h2>
+    <ul class="coms">
+      <li><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Banheira de hidromassagem</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg>Cozinha completa</li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7 5 17"/></svg>Ar-condicionado</li>
+      <li><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/></svg>Wi-Fi</li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Espaço de trabalho</li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3l4 3 4-3"/></svg>TV</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 16V8l2-3h12l2 3v8zM4 16v3M20 16v3M8 12h.01M16 12h.01"/></svg>Estacionamento gratuito</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita animais</li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Câmeras na área externa</li>
+    </ul>
+  </div>
+</section>
 
-    // Monta a galeria com todas as 23 imagens
-    const grid = document.getElementById('gallery-grid');
-    fotos.forEach((src, index) => {
-      const card = document.createElement('div');
-      const isWide = (index === 0 || index === 6);
-      card.className = `${isWide ? 'sm:col-span-2' : ''} group relative overflow-hidden rounded-2xl cursor-pointer bg-charcoal/5 h-72 md:h-80`;
-      card.onclick = () => openLightbox(index);
+<!-- ===== AVALIAÇÕES ===== -->
+<section class="aval">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <div class="nota">4,81</div>
+        <p class="pref">de 5, em 37 avaliações. Preferido dos hóspedes no Airbnb.</p>
+      </div>
+      <div class="barras" id="barras">
+        <div class="barra"><span>Limpeza</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
+        <div class="barra"><span>Exatidão do anúncio</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
+        <div class="barra"><span>Check-in</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
+        <div class="barra"><span>Comunicação</span><i><b data-v="4.8"></b></i><span>4,8</span></div>
+        <div class="barra"><span>Localização</span><i><b data-v="4.8"></b></i><span>4,8</span></div>
+        <div class="barra"><span>Custo-benefício</span><i><b data-v="4.8"></b></i><span>4,8</span></div>
+      </div>
+    </div>
+    <div class="chips">
+      <span>Hospitalidade</span><span>Limpeza</span><span>Espaço interno</span><span>Conforto</span><span>Vista</span><span>Cozinha</span><span>Café da manhã</span>
+    </div>
+  </div>
+</section>
 
-      card.innerHTML = `
-        <img src="${src}"
-             alt="Foto ${index + 1} da hospedagem"
-             loading="lazy"
-             class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-between p-5">
-          <span class="text-white text-xs font-medium tracking-wider uppercase">Foto ${index + 1} de ${fotos.length}</span>
-          <span class="text-white text-xs bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">Ampliar</span>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+<!-- ===== LOCAL + ANFITRIÃO ===== -->
+<section>
+  <div class="wrap duo">
+    <div>
+      <h2>Onde você estará</h2>
+      <p>No alto das serras de Poços de Caldas, em Minas Gerais, a cerca de 13 km do centro. A localização exata é enviada pelo Airbnb depois da reserva confirmada.</p>
+    </div>
+    <div class="card-host">
+      <h3>Anfitrião: Rogerio</h3>
+      <p>Superhost com 6 anos de hospedagem, junto da coanfitriã Talita.</p>
+      <dl>
+        <dt>Avaliação média</dt><dd>4,94 de 5</dd>
+        <dt>Resposta</dt><dd>Em até 1 hora</dd>
+        <dt>Idiomas</dt><dd>Português e inglês</dd>
+      </dl>
+    </div>
+  </div>
+</section>
 
-    // Controle do Lightbox
-    let currentIndex = 0;
+<!-- ===== CTA FINAL ===== -->
+<section class="final">
+  <img id="finalImg" src="" alt="" aria-hidden="true">
+  <div class="wrap">
+    <h2>Sua escapada na serra começa aqui</h2>
+    <p>Escolha as datas no Airbnb e veja o preço exato para o seu período.</p>
+    <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Ver datas e preços no Airbnb</a>
+  </div>
+</section>
 
-    function openLightbox(index) {
-      currentIndex = index;
-      updateLightbox();
-      const modal = document.getElementById('lightbox');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+<footer><div class="wrap">Cabana Lírio · TripVila · Poços de Caldas, MG. Reservas e pagamentos feitos pelo Airbnb.</div></footer>
 
-    function closeLightbox() {
-      const modal = document.getElementById('lightbox');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+<a class="btn flutua" id="flutua" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
 
-    function changePhoto(step) {
-      currentIndex = (currentIndex + step + fotos.length) % fotos.length;
-      updateLightbox();
-    }
+<!-- ===== LIGHTBOX ===== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
+  <button class="x" id="lbX" aria-label="Fechar">✕</button>
+  <button class="p" id="lbP" aria-label="Foto anterior">‹</button>
+  <img id="lbImg" alt="">
+  <button class="n" id="lbN" aria-label="Próxima foto">›</button>
+  <div class="cont" id="lbC"></div>
+</div>
 
-    function updateLightbox() {
-      document.getElementById('lightbox-img').src = fotos[currentIndex];
-      document.getElementById('lightbox-counter').textContent = `Foto ${currentIndex + 1} de ${fotos.length}`;
-    }
+<script>
+/* =====================================================
+   CONFIGURAÇÃO: ajuste só aqui
+   ===================================================== */
+const LINK_AIRBNB = "https://www.airbnb.com.br/rooms/1587810535744736322";
 
-    // Navegação pelo teclado
-    document.addEventListener('keydown', (e) => {
-      const modal = document.getElementById('lightbox');
-      if (modal.classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') changePhoto(1);
-      if (e.key === 'ArrowLeft') changePhoto(-1);
-    });
-  </script>
+// Pasta onde estão as fotos e a extensão.
+// Exemplo GitHub Pages:  "fotos/"   (fotos/1.jpg ... fotos/23.jpg)
+// Exemplo link direto:   "https://raw.githubusercontent.com/SEU-USUARIO/SEU-REPO/main/fotos/"
+const PASTA = "fotos/";
+const EXT   = ".jpg";
+const TOTAL = 23;
+
+// Se os nomes forem diferentes (ex.: foto-01.jpg), troque a linha abaixo
+// por uma lista escrita à mão: const FOTOS = ["a.jpg","b.jpg", ...];
+const FOTOS = Array.from({length: TOTAL}, (_, i) => PASTA + (i + 1) + EXT);
+
+const VISIVEIS_INICIO = 9; // quantas aparecem antes de "Mostrar todas"
+/* ===================================================== */
+
+document.querySelectorAll("[data-airbnb]").forEach(a => a.href = LINK_AIRBNB);
+document.getElementById("heroImg").src = FOTOS[0];
+document.getElementById("finalImg").src = FOTOS[Math.min(4, FOTOS.length - 1)];
+document.querySelector('meta[property="og:image"]').content = FOTOS[0];
+
+/* Galeria */
+const mosaico = document.getElementById("mosaico");
+FOTOS.forEach((src, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " de " + FOTOS.length);
+  if (i >= VISIVEIS_INICIO) b.classList.add("oculta");
+  const img = new Image();
+  img.src = src; img.loading = "lazy"; img.alt = "Cabana Lírio, foto " + (i + 1);
+  img.onerror = () => b.remove(); // some se o arquivo não existir
+  b.appendChild(img);
+  b.onclick = () => abrir(i);
+  mosaico.appendChild(b);
+});
+const maisBtn = document.getElementById("maisBtn");
+if (FOTOS.length <= VISIVEIS_INICIO) maisBtn.parentElement.remove();
+maisBtn.onclick = () => {
+  mosaico.querySelectorAll(".oculta").forEach(el => el.classList.remove("oculta"));
+  maisBtn.parentElement.remove();
+};
+
+/* Lightbox */
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbC = document.getElementById("lbC");
+let atual = 0;
+function mostrar(i){
+  atual = (i + FOTOS.length) % FOTOS.length;
+  lbImg.src = FOTOS[atual];
+  lbImg.alt = "Cabana Lírio, foto " + (atual + 1);
+  lbC.textContent = (atual + 1) + " / " + FOTOS.length;
+}
+function abrir(i){ mostrar(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; document.getElementById("lbX").focus(); }
+function fechar(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
+document.getElementById("lbX").onclick = fechar;
+document.getElementById("lbP").onclick = () => mostrar(atual - 1);
+document.getElementById("lbN").onclick = () => mostrar(atual + 1);
+lb.addEventListener("click", e => { if (e.target === lb) fechar(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") fechar();
+  if (e.key === "ArrowLeft") mostrar(atual - 1);
+  if (e.key === "ArrowRight") mostrar(atual + 1);
+});
+let x0 = null;
+lb.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+lb.addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
+  x0 = null;
+});
+
+/* Barras de nota: preenchem quando entram na tela */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    e.target.querySelectorAll("b").forEach(b => b.style.width = (b.dataset.v / 5 * 100) + "%");
+    io.disconnect();
+  }
+}), {threshold: .4});
+io.observe(document.getElementById("barras"));
+
+/* Botão flutuante aparece depois do hero */
+const flutua = document.getElementById("flutua");
+const toggle = () => flutua.classList.toggle("on", scrollY > innerHeight * .8);
+addEventListener("scroll", toggle, {passive:true}); toggle();
+</script>
 </body>
 </html>
