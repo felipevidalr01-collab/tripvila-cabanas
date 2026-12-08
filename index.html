@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lírio — Galeria & Reserva Oficial</title>
+  <meta name="description" content="Explore todas as fotos e detalhes do nosso espaço antes de garantir sua reserva oficial no Airbnb." />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            sand: '#F7F5F0',
+            charcoal: '#1C1B19',
+            terracotta: '#B85D3B',
+            airbnb: '#FF385C',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-sand text-charcoal font-sans antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- BARRA SUPERIOR FIXA -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-charcoal/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif text-2xl tracking-wide text-white">
+        Espaço Lírio
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-white/80">
+        <a href="#experiencia" class="hover:text-white transition">O Espaço</a>
+        <a href="#galeria" class="hover:text-white transition">Galeria (23 fotos)</a>
+        <a href="#comodidades" class="hover:text-white transition">Diferenciais</a>
+      </nav>
+      <a href="https://www.airbnb.com.br/rooms/1587810535744736322"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="bg-airbnb hover:bg-[#e02d4f] text-white text-sm font-medium px-5 py-2 rounded-full transition shadow-sm">
+        Reservar no Airbnb
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (USA AUTOMATICAMENTE Lirio 1.avif) -->
+  <section class="relative min-h-screen flex items-center justify-center text-center px-6 pt-16 overflow-hidden bg-charcoal">
+    <img id="hero-img"
+         src="fotos/Lirio 1.avif"
+         alt="Foto principal da hospedagem"
+         class="absolute inset-0 w-full h-full object-cover object-center scale-105" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-charcoal"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-white space-y-6">
+      <span class="inline-block uppercase tracking-[0.25em] text-xs text-white/85 border border-white/25 px-4 py-1.5 rounded-full">
+        Hospedagem Exclusiva
+      </span>
+      <h1 class="font-serif text-5xl md:text-7xl leading-tight font-medium">
+        Desacelere e viva dias inesquecíveis
+      </h1>
+      <p class="text-base md:text-lg text-white/85 max-w-xl mx-auto font-light leading-relaxed">
+        Conheça cada ambiente através das nossas 23 fotos reais antes de acessar o calendário oficial no Airbnb.
+      </p>
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#galeria"
+           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-charcoal font-medium text-sm hover:bg-sand transition">
+          Ver todas as 23 fotos
+        </a>
+        <a href="https://www.airbnb.com.br/rooms/1587810535744736322"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-airbnb text-white font-medium text-sm hover:bg-[#e02d4f] transition shadow-lg">
+          Ver datas no Airbnb →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO EDITORIAL (USA AUTOMATICAMENTE Lirio 2.avif) -->
+  <section id="experiencia" class="py-24 px-6 max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <p class="uppercase tracking-[0.2em] text-xs text-terracotta font-semibold">A Experiência</p>
+        <h2 class="font-serif text-4xl md:text-5xl leading-tight">
+          Cada detalhe preparado para receber você.
+        </h2>
+        <p class="text-charcoal/75 leading-relaxed">
+          Ambientes pensados para unir praticidade, conforto e bem-estar. Navegue pelas fotos abaixo para conhecer cada canto do imóvel exatamente como ele é.
+        </p>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-charcoal/10">
+          <div>
+            <span class="font-serif text-3xl text-charcoal block">23</span>
+            <span class="text-xs text-charcoal/60">Fotos reais do espaço</span>
+          </div>
+          <div>
+            <span class="font-serif text-3xl text-charcoal block">100%</span>
+            <span class="text-xs text-charcoal/60">Privacidade e conforto</span>
+          </div>
+          <div>
+            <span class="font-serif text-3xl text-charcoal block">Airbnb</span>
+            <span class="text-xs text-charcoal/60">Reserva segura</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative cursor-pointer group" onclick="openLightbox(1)">
+        <img id="feature-img"
+             src="fotos/Lirio 2.avif"
+             alt="Destaque do ambiente"
+             class="rounded-2xl shadow-xl w-full h-[460px] object-cover group-hover:scale-[1.01] transition duration-500" />
+        <span class="absolute bottom-4 right-4 bg-black/65 text-white text-xs px-3 py-1.5 rounded-full backdrop-blur-sm">
+          Ampliar foto
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA COMPLETA DAS 23 FOTOS -->
+  <section id="galeria" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="uppercase tracking-[0.2em] text-xs text-terracotta font-semibold mb-2">Tour Completo</p>
+          <h2 class="font-serif text-4xl md:text-5xl">Galeria do Imóvel</h2>
+        </div>
+        <p class="text-sm text-charcoal/65">Clique em qualquer imagem para abrir em tela cheia e navegar.</p>
+      </div>
+
+      <!-- Grade preenchida automaticamente via JavaScript -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="comodidades" class="py-20 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <p class="uppercase tracking-[0.2em] text-xs text-terracotta font-semibold mb-2">Comodidades</p>
+      <h2 class="font-serif text-4xl">Tudo pronto para sua estadia</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
+        <h3 class="font-semibold text-base mb-2">Check-in descomplicado</h3>
+        <p class="text-sm text-charcoal/70 leading-relaxed">Chegada prática e instruções detalhadas enviadas pelo Airbnb antes da viagem.</p>
+      </div>
+      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
+        <h3 class="font-semibold text-base mb-2">Espaço Completo</h3>
+        <p class="text-sm text-charcoal/70 leading-relaxed">Ambientes equipados para você aproveitar sua estadia sem preocupações.</p>
+      </div>
+      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
+        <h3 class="font-semibold text-base mb-2">Enxoval Preparado</h3>
+        <p class="text-sm text-charcoal/70 leading-relaxed">Roupas de cama e banho limpas e organizadas para o seu descanso.</p>
+      </div>
+      <div class="bg-white p-7 rounded-2xl border border-charcoal/5 shadow-sm">
+        <h3 class="font-semibold text-base mb-2">Reserva Garantida</h3>
+        <p class="text-sm text-charcoal/70 leading-relaxed">Pagamento protegido e suporte completo diretamente pela plataforma Airbnb.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL PARA O AIRBNB -->
+  <section class="py-24 px-6 bg-charcoal text-white text-center">
+    <div class="max-w-2xl mx-auto space-y-6">
+      <span class="uppercase tracking-[0.25em] text-xs text-white/60">Próximo Passo</span>
+      <h2 class="font-serif text-4xl md:text-5xl leading-tight">
+        Gostou do espaço? Confira as datas disponíveis
+      </h2>
+      <p class="text-white/75 text-sm md:text-base leading-relaxed">
+        Valores atualizados, regras da casa e reserva imediata estão disponíveis no anúncio oficial do Airbnb.
+      </p>
+      <div class="pt-4">
+        <a href="https://www.airbnb.com.br/rooms/1587810535744736322"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-airbnb hover:bg-[#e02d4f] text-white font-medium px-9 py-4 rounded-full text-base transition shadow-xl">
+          Ir para o anúncio oficial no Airbnb
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-charcoal border-t border-white/10 py-8 px-6 text-center text-xs text-white/50">
+    <p>© 2026 — Galeria de apresentação. Reservas realizadas oficialmente pelo Airbnb.</p>
+  </footer>
+
+  <!-- LIGHTBOX COM NAVEGAÇÃO ENTRE AS 23 FOTOS -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4" onclick="closeLightbox()">
+    <button onclick="closeLightbox()" aria-label="Fechar" class="absolute top-5 right-6 text-white/80 hover:text-white text-4xl font-light">&times;</button>
+
+    <button onclick="event.stopPropagation(); changePhoto(-1)" aria-label="Foto anterior"
+            class="absolute left-4 md:left-8 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 w-12 h-12 rounded-full flex items-center justify-center text-2xl transition">
+      ‹
+    </button>
+
+    <div class="max-w-5xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-h-[82vh] mx-auto rounded-lg shadow-2xl select-none" />
+      <p id="lightbox-counter" class="text-white/75 text-sm mt-4 tracking-wider"></p>
+    </div>
+
+    <button onclick="event.stopPropagation(); changePhoto(1)" aria-label="Próxima foto"
+            class="absolute right-4 md:right-8 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 w-12 h-12 rounded-full flex items-center justify-center text-2xl transition">
+      ›
+    </button>
+  </div>
+
+  <!-- SCRIPT CONFIGURADO COM OS NOMES E EXTENSÕES EXATOS DA SUA PASTA -->
+  <script>
+    const PASTA = 'fotos/'; // Se colocar as imagens na mesma pasta do index.html, deixe ''
+
+    // Lista exata conforme o print (AVIF, JPEG na 5 e WEBP na 16)
+    const arquivos = [
+      'Lirio 1.avif',
+      'Lirio 2.avif',
+      'Lirio 3.avif',
+      'Lirio 4.avif',
+      'Lirio 5.jpeg',
+      'Lirio 6.avif',
+      'Lirio 7.avif',
+      'Lirio 8.avif',
+      'Lirio 9.avif',
+      'Lirio 10.avif',
+      'Lirio 11.avif',
+      'Lirio 12.avif',
+      'Lirio 13.avif',
+      'Lirio 14.avif',
+      'Lirio 15.avif',
+      'Lirio 16.webp',
+      'Lirio 17.avif',
+      'Lirio 18.avif',
+      'Lirio 19.avif',
+      'Lirio 20.avif',
+      'Lirio 21.avif',
+      'Lirio 22.avif',
+      'Lirio 23.avif'
+    ];
+
+    // Monta o caminho seguro (tratando o espaço em "Lirio X")
+    const fotos = arquivos.map(nome => encodeURI(PASTA + nome));
+
+    // Define capa (Lirio 1) e destaque (Lirio 2)
+    document.getElementById('hero-img').src = fotos[0];
+    document.getElementById('feature-img').src = fotos[1];
+
+    // Monta a galeria com todas as 23 imagens
+    const grid = document.getElementById('gallery-grid');
+    fotos.forEach((src, index) => {
+      const card = document.createElement('div');
+      const isWide = (index === 0 || index === 6);
+      card.className = `${isWide ? 'sm:col-span-2' : ''} group relative overflow-hidden rounded-2xl cursor-pointer bg-charcoal/5 h-72 md:h-80`;
+      card.onclick = () => openLightbox(index);
+
+      card.innerHTML = `
+        <img src="${src}"
+             alt="Foto ${index + 1} da hospedagem"
+             loading="lazy"
+             class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-between p-5">
+          <span class="text-white text-xs font-medium tracking-wider uppercase">Foto ${index + 1} de ${fotos.length}</span>
+          <span class="text-white text-xs bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">Ampliar</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Controle do Lightbox
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      const modal = document.getElementById('lightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function changePhoto(step) {
+      currentIndex = (currentIndex + step + fotos.length) % fotos.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      document.getElementById('lightbox-img').src = fotos[currentIndex];
+      document.getElementById('lightbox-counter').textContent = `Foto ${currentIndex + 1} de ${fotos.length}`;
+    }
+
+    // Navegação pelo teclado
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') changePhoto(1);
+      if (e.key === 'ArrowLeft') changePhoto(-1);
+    });
+  </script>
+</body>
+</html>
