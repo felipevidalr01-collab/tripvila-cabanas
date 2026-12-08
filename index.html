@@ -8,8 +8,8 @@
 <meta property="og:title" content="Cabana Lírio TripVila · Poços de Caldas">
 <meta property="og:description" content="Hidromassagem, rede e vista para a serra. Café incluso.">
 <meta property="og:type" content="website">
-<!-- Depois de publicar, troque pela URL completa da sua foto 1 para a prévia no WhatsApp: -->
-<meta property="og:image" content="fotos/1.jpg">
+<!-- Prévia do WhatsApp/Instagram: use um JPG (AVIF não aparece). Coloque a URL completa, ex.: https://seusite.com/fotos/capa.jpg -->
+<meta property="og:image" content="https://SEU-SITE/fotos/capa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -270,24 +270,40 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
    ===================================================== */
 const LINK_AIRBNB = "https://www.airbnb.com.br/rooms/1587810535744736322";
 
-// Pasta onde estão as fotos e a extensão.
-// Exemplo GitHub Pages:  "fotos/"   (fotos/1.jpg ... fotos/23.jpg)
-// Exemplo link direto:   "https://raw.githubusercontent.com/SEU-USUARIO/SEU-REPO/main/fotos/"
+// Pasta das fotos (relativa ao index.html, ou um link completo terminando em "/").
+// Ex. link direto: "https://raw.githubusercontent.com/SEU-USUARIO/SEU-REPO/main/fotos/"
 const PASTA = "fotos/";
-const EXT   = ".jpg";
+const PREFIXO = "Lirio ";          // arquivos: "Lirio 1", "Lirio 2" ... "Lirio 23"
 const TOTAL = 23;
+const EXT_PADRAO = "avif";          // a maioria é .avif
+const EXTRAS = { 5: ["jpeg", "jpg"], 16: ["webp"] }; // exceções por número
+// Se uma extensão errar, a página tenta estas automaticamente:
+const TALVEZ = ["avif", "webp", "jpeg", "jpg", "png"];
 
-// Se os nomes forem diferentes (ex.: foto-01.jpg), troque a linha abaixo
-// por uma lista escrita à mão: const FOTOS = ["a.jpg","b.jpg", ...];
-const FOTOS = Array.from({length: TOTAL}, (_, i) => PASTA + (i + 1) + EXT);
+function candidatos(n){
+  const primeiro = EXTRAS[n] || [EXT_PADRAO];
+  const resto = TALVEZ.filter(e => !primeiro.includes(e));
+  return [...primeiro, ...resto].map(e => PASTA + encodeURIComponent(PREFIXO + n) + "." + e);
+}
+const FOTOS = Array.from({length: TOTAL}, (_, i) => candidatos(i + 1)[0]);
+
+// Carrega a foto n em um <img>, testando outras extensões se falhar.
+function carregar(img, n, aoFalhar){
+  const c = candidatos(n); let k = 0;
+  img.onerror = () => {
+    k++;
+    if (k < c.length) { img.src = c[k]; FOTOS[n - 1] = c[k]; }
+    else if (aoFalhar) aoFalhar();
+  };
+  img.src = c[0]; FOTOS[n - 1] = c[0];
+}
 
 const VISIVEIS_INICIO = 9; // quantas aparecem antes de "Mostrar todas"
 /* ===================================================== */
 
 document.querySelectorAll("[data-airbnb]").forEach(a => a.href = LINK_AIRBNB);
-document.getElementById("heroImg").src = FOTOS[0];
-document.getElementById("finalImg").src = FOTOS[Math.min(4, FOTOS.length - 1)];
-document.querySelector('meta[property="og:image"]').content = FOTOS[0];
+carregar(document.getElementById("heroImg"), 1);
+carregar(document.getElementById("finalImg"), 5);
 
 /* Galeria */
 const mosaico = document.getElementById("mosaico");
@@ -297,8 +313,8 @@ FOTOS.forEach((src, i) => {
   b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " de " + FOTOS.length);
   if (i >= VISIVEIS_INICIO) b.classList.add("oculta");
   const img = new Image();
-  img.src = src; img.loading = "lazy"; img.alt = "Cabana Lírio, foto " + (i + 1);
-  img.onerror = () => b.remove(); // some se o arquivo não existir
+  img.loading = "lazy"; img.alt = "Cabana Lírio, foto " + (i + 1);
+  carregar(img, i + 1, () => b.remove()); // some se nenhum arquivo for encontrado
   b.appendChild(img);
   b.onclick = () => abrir(i);
   mosaico.appendChild(b);
