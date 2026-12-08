@@ -11,9 +11,10 @@
 <!-- Prévia do WhatsApp/Instagram: use um JPG (AVIF não aparece). Coloque a URL completa, ex.: https://seusite.com/favicon.jpg -->
 <meta property="og:image" content="https://SEU-SITE/favicon.jpg">
 
-<!-- Favicon -->
-<link rel="icon" type="image/jpeg" href="favicon.jpg">
-<link rel="shortcut icon" type="image/jpeg" href="favicon.jpg">
+<!-- Favicon oficial TripVila -->
+<link rel="icon" type="image/jpeg" href="favicon.jpg?v=3">
+<link rel="shortcut icon" type="image/jpeg" href="favicon.jpg?v=3">
+<link rel="apple-touch-icon" href="favicon.jpg?v=3">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -274,7 +275,6 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
    CONFIGURAÇÃO: ajuste só aqui
    ===================================================== */
 const LINK_AIRBNB = "https://www.airbnb.com.br/rooms/1587810535744736322";
-const FAVICON_PATH = "favicon.jpg"; // coloque favicon.jpg na raiz do repositório
 
 const PASTA = "fotos/";
 const PREFIXO = "Lirio ";          // arquivos: "Lirio 1", "Lirio 2" ... "Lirio 23"
@@ -299,19 +299,6 @@ function carregar(img, n, aoFalhar){
   };
   img.src = c[0]; FOTOS[n - 1] = c[0];
 }
-
-// Fallback do favicon caso favicon.jpg ainda não exista na raiz
-(function garantirFavicon(){
-  const probe = new Image();
-  probe.onerror = () => {
-    const fallback = candidatos(5)[0];
-    document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(el => {
-      el.type = "image/jpeg";
-      el.href = fallback;
-    });
-  };
-  probe.src = FAVICON_PATH;
-})();
 
 const VISIVEIS_INICIO = 9;
 /* ===================================================== */
