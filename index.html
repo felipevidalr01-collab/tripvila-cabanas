@@ -8,8 +8,13 @@
 <meta property="og:title" content="Cabana Lírio TripVila · Poços de Caldas">
 <meta property="og:description" content="Hidromassagem, rede e vista para a serra. Café incluso.">
 <meta property="og:type" content="website">
-<!-- Prévia do WhatsApp/Instagram: use um JPG (AVIF não aparece). Coloque a URL completa, ex.: https://seusite.com/fotos/capa.jpg -->
-<meta property="og:image" content="https://SEU-SITE/fotos/capa.jpg">
+<!-- Prévia do WhatsApp/Instagram: use um JPG (AVIF não aparece). Coloque a URL completa, ex.: https://seusite.com/favicon.jpg -->
+<meta property="og:image" content="https://SEU-SITE/favicon.jpg">
+
+<!-- Favicon -->
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="favicon.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -36,9 +41,9 @@ p{max-width:62ch}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 
 /* HERO */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--noite);padding:0 0 clamp(40px,8vw,80px)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--noite);padding:0 0 clamp(40px,8vw,80px);overflow:hidden}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,33,26,.35) 0%,rgba(19,33,26,.1) 35%,rgba(19,33,26,.88) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,33,26,.35) 0%,rgba(19,33,26,.12) 35%,rgba(19,33,26,.9) 100%)}
 .hero .wrap{position:relative;z-index:2}
 .hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3.4rem,13vw,9rem);line-height:.92;letter-spacing:-.03em;animation:subir 1s .2s both}
 .hero .sub{font-size:clamp(1.1rem,2.4vw,1.5rem);max-width:30ch;margin:20px 0 30px;animation:subir 1s .45s both}
@@ -61,8 +66,8 @@ p{max-width:62ch}
 .mosaico img{width:100%;height:auto;transition:transform .5s}
 .mosaico button:hover img{transform:scale(1.05)}
 .mosaico button.oculta{display:none}
-.mais{text-align:center;margin-top:20px}
-.mais .btn{background:var(--noite);color:#fff}
+.mais{text-align:center;margin-top:24px}
+.mais .btn{background:var(--noite);color:#fff;cursor:pointer;border:0}
 .mais .btn:hover{background:var(--musgo)}
 
 /* EXPERIÊNCIA */
@@ -164,7 +169,7 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
       <p style="color:var(--suave)">Toque em qualquer foto para ampliar.</p>
     </div>
     <div class="mosaico" id="mosaico"></div>
-    <div class="mais"><button class="btn" id="maisBtn" type="button">Mostrar todas as fotos</button></div>
+    <div class="mais"><button class="btn" id="maisBtn" type="button">Mostrar todas as 23 fotos</button></div>
   </div>
 </section>
 
@@ -269,15 +274,13 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
    CONFIGURAÇÃO: ajuste só aqui
    ===================================================== */
 const LINK_AIRBNB = "https://www.airbnb.com.br/rooms/1587810535744736322";
+const FAVICON_PATH = "favicon.jpg"; // coloque favicon.jpg na raiz do repositório
 
-// Pasta das fotos (relativa ao index.html, ou um link completo terminando em "/").
-// Ex. link direto: "https://raw.githubusercontent.com/SEU-USUARIO/SEU-REPO/main/fotos/"
 const PASTA = "fotos/";
 const PREFIXO = "Lirio ";          // arquivos: "Lirio 1", "Lirio 2" ... "Lirio 23"
 const TOTAL = 23;
 const EXT_PADRAO = "avif";          // a maioria é .avif
 const EXTRAS = { 5: ["jpeg", "jpg"], 16: ["webp"] }; // exceções por número
-// Se uma extensão errar, a página tenta estas automaticamente:
 const TALVEZ = ["avif", "webp", "jpeg", "jpg", "png"];
 
 function candidatos(n){
@@ -287,7 +290,6 @@ function candidatos(n){
 }
 const FOTOS = Array.from({length: TOTAL}, (_, i) => candidatos(i + 1)[0]);
 
-// Carrega a foto n em um <img>, testando outras extensões se falhar.
 function carregar(img, n, aoFalhar){
   const c = candidatos(n); let k = 0;
   img.onerror = () => {
@@ -298,7 +300,20 @@ function carregar(img, n, aoFalhar){
   img.src = c[0]; FOTOS[n - 1] = c[0];
 }
 
-const VISIVEIS_INICIO = 9; // quantas aparecem antes de "Mostrar todas"
+// Fallback do favicon caso favicon.jpg ainda não exista na raiz
+(function garantirFavicon(){
+  const probe = new Image();
+  probe.onerror = () => {
+    const fallback = candidatos(5)[0];
+    document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(el => {
+      el.type = "image/jpeg";
+      el.href = fallback;
+    });
+  };
+  probe.src = FAVICON_PATH;
+})();
+
+const VISIVEIS_INICIO = 9;
 /* ===================================================== */
 
 document.querySelectorAll("[data-airbnb]").forEach(a => a.href = LINK_AIRBNB);
@@ -314,7 +329,7 @@ FOTOS.forEach((src, i) => {
   if (i >= VISIVEIS_INICIO) b.classList.add("oculta");
   const img = new Image();
   img.loading = "lazy"; img.alt = "Cabana Lírio, foto " + (i + 1);
-  carregar(img, i + 1, () => b.remove()); // some se nenhum arquivo for encontrado
+  carregar(img, i + 1, () => b.remove());
   b.appendChild(img);
   b.onclick = () => abrir(i);
   mosaico.appendChild(b);
@@ -356,7 +371,7 @@ lb.addEventListener("touchend", e => {
   x0 = null;
 });
 
-/* Barras de nota: preenchem quando entram na tela */
+/* Barras de nota */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) {
     e.target.querySelectorAll("b").forEach(b => b.style.width = (b.dataset.v / 5 * 100) + "%");
@@ -365,7 +380,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold: .4});
 io.observe(document.getElementById("barras"));
 
-/* Botão flutuante aparece depois do hero */
+/* Botão flutuante */
 const flutua = document.getElementById("flutua");
 const toggle = () => flutua.classList.toggle("on", scrollY > innerHeight * .8);
 addEventListener("scroll", toggle, {passive:true}); toggle();
