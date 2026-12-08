@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cabana Lírio TripVila · Poços de Caldas</title>
-<meta name="description" content="Cabana com banheira de hidromassagem, rede e vista para a serra em Poços de Caldas (MG). Café incluso. Nota 4,81 no Airbnb.">
-<meta property="og:title" content="Cabana Lírio TripVila · Poços de Caldas">
-<meta property="og:description" content="Hidromassagem, rede e vista para a serra. Café incluso.">
+<title>TripVila · Cabanas na Serra · Poços de Caldas</title>
+<meta name="description" content="Cabanas com banheira de hidromassagem, rede, churrasqueira e vista para a serra em Poços de Caldas (MG).">
+<meta property="og:title" content="TripVila · Cabanas na Serra · Poços de Caldas">
+<meta property="og:description" content="Dias calmos no alto da serra em Poços de Caldas.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://SEU-SITE/fotos/favicon.jpg">
 
@@ -23,7 +23,7 @@
   --bg:#f6f3ec;
   --fg:#1b2920;
   --muted:#5a695f;
-  --card:rgba(255,255,255,.72);
+  --card:rgba(255,255,255,.76);
   --border:rgba(27,41,32,.12);
   --brasa:#d99642;
   --noite:#132018;
@@ -45,6 +45,7 @@ body{
 }
 img{display:block;max-width:100%}
 a{color:inherit}
+button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
 .wrap{width:min(1140px,92%);margin-inline:auto}
 
@@ -73,7 +74,7 @@ a{color:inherit}
   justify-content:space-between;
   padding:10px 14px 10px 22px;
   border-radius:999px;
-  background:rgba(19,32,24,.82);
+  background:rgba(19,32,24,.84);
   backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.14);
   color:#fff;
@@ -100,9 +101,11 @@ a{color:inherit}
   background:var(--brasa);
   color:#1c1308;
   font-weight:700;
-  padding:16px 32px;
+  padding:15px 30px;
   border-radius:999px;
   text-decoration:none;
+  border:0;
+  cursor:pointer;
   box-shadow:0 10px 28px rgba(217,150,66,.26);
   transition:transform .35s var(--curva),background .25s ease,box-shadow .35s var(--curva);
 }
@@ -118,6 +121,14 @@ a{color:inherit}
   box-shadow:none;
 }
 .btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.suave{
+  background:transparent;
+  color:var(--fg);
+  border:1.5px solid var(--border);
+  box-shadow:none;
+  padding:13px 22px;
+}
+.btn.suave:hover{border-color:var(--brasa);transform:translateY(-2px)}
 
 /* HERO COM PARALLAX */
 .hero{
@@ -166,7 +177,7 @@ a{color:inherit}
 }
 .hero .sub{
   font-size:clamp(1.12rem,2.4vw,1.52rem);
-  max-width:32ch;
+  max-width:34ch;
   margin:20px 0 32px;
   color:rgba(255,255,255,.92);
   animation:subir 1.05s .32s var(--curva) both;
@@ -234,7 +245,6 @@ a{color:inherit}
 .faixa li{font-weight:500;display:flex;align-items:center;gap:10px}
 .faixa svg{width:22px;height:22px;stroke:var(--brasa);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* CAPÍTULOS DA EXPERIÊNCIA (SCROLL STORYTELLING) */
 section{padding:clamp(76px,11vw,140px) 0}
 .etiqueta{
   display:inline-block;
@@ -251,14 +261,120 @@ h2{
   font-size:clamp(2.1rem,4.6vw,3.3rem);
   line-height:1.1;
   margin-bottom:.55em;
-  max-width:17ch;
+  max-width:18ch;
+}
+p{max-width:60ch}
+
+/* VITRINE DAS 4 CABANAS (SEM SOBRECARREGAR) */
+.cabanas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+  margin-top:38px;
+}
+.cabana-card{
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border:1.5px solid var(--border);
+  border-radius:22px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 12px 30px rgba(19,32,24,.07);
+  transition:transform .4s var(--curva),border-color .3s ease,box-shadow .4s var(--curva);
+}
+.cabana-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 42px rgba(19,32,24,.14);
+}
+.cabana-card.ativa{
+  border-color:var(--brasa);
+  box-shadow:0 20px 44px rgba(217,150,66,.2);
+}
+.cabana-card .thumb{
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:rgba(0,0,0,.06);
+}
+.cabana-card .thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .6s var(--curva);
+}
+.cabana-card:hover .thumb img{transform:scale(1.05)}
+.cabana-card .corpo{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.cabana-card .tag-cabana{
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--brasa);
+  margin-bottom:6px;
+}
+.cabana-card h3{
+  font-family:var(--serif);
+  font-size:1.5rem;
+  line-height:1.15;
+  margin-bottom:8px;
+}
+.cabana-card p{
+  color:var(--muted);
+  font-size:.96rem;
+  margin-bottom:20px;
+  flex:1;
+}
+.cabana-card .card-acoes{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.cabana-card .btn-escolher{
+  padding:11px 18px;
+  font-size:.9rem;
+  border-radius:999px;
+  background:var(--musgo);
+  color:#fff;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  transition:background .25s ease,transform .25s var(--curva);
+}
+.cabana-card .btn-escolher:hover{background:#324f3d;transform:translateY(-2px)}
+.cabana-card.ativa .btn-escolher{background:var(--brasa);color:#1c1308}
+.cabana-card .link-direto{
+  font-size:.9rem;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  padding:6px 4px;
+}
+
+/* DETALHE DA CABANA ATIVA */
+.cabana-header-ativo{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  flex-wrap:wrap;
+  padding-bottom:36px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:56px;
 }
 .capitulo{
   display:grid;
   grid-template-columns:1.05fr .95fr;
   gap:clamp(32px,6vw,84px);
   align-items:center;
+  margin-bottom:clamp(68px,9vw,116px);
 }
+.capitulo:last-child{margin-bottom:0}
 .capitulo.invertido .foto-historia{order:2}
 .capitulo.invertido .texto-historia{order:1}
 .foto-historia{
@@ -326,7 +442,7 @@ h2{
 .mosaico button:hover img{transform:scale(1.04)}
 .mosaico button.oculta{display:none}
 .mais{text-align:center;margin-top:32px}
-.mais .btn{background:var(--musgo);color:#fff;cursor:pointer;border:0;box-shadow:0 10px 26px rgba(19,32,24,.2)}
+.mais .btn{background:var(--musgo);color:#fff;box-shadow:0 10px 26px rgba(19,32,24,.2)}
 .mais .btn:hover{background:#324f3d}
 
 /* COMODIDADES */
@@ -418,25 +534,25 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 
 <!-- BARRA SUPERIOR QUE SURGE AO ROLAR -->
 <nav class="topbar" id="topbar" aria-label="Navegação rápida">
-  <span class="marca">Cabana Lírio · TripVila</span>
+  <span class="marca">TripVila · Poços de Caldas</span>
   <div class="links">
-    <a href="#historia">A Experiência</a>
+    <a href="#cabanas">As 4 Cabanas</a>
+    <a href="#detalhe-cabana">Detalhes</a>
     <a href="#galeria">Fotos</a>
-    <a href="#avaliacoes">Avaliações</a>
   </div>
-  <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
+  <a class="btn" id="navAirbnb" href="#" target="_blank" rel="noopener">Reservar no Airbnb</a>
 </nav>
 
 <!-- ===== HERO ===== -->
 <header class="hero" id="topo" data-tema="manha">
-  <img id="heroImg" src="" alt="Cabana Lírio com vista para a serra de Poços de Caldas">
+  <img id="heroImg" src="" alt="Cabanas TripVila com vista para a serra de Poços de Caldas">
   <div class="wrap" id="heroTexto">
-    <div class="selos"><span>★ 4,81 no Airbnb</span><span>Superhost</span><span>Café incluso</span></div>
-    <h1>Cabana<br>Lírio</h1>
-    <p class="sub">Banheira SPA, rede na varanda e dias calmos no alto da serra em Poços de Caldas.</p>
+    <div class="selos"><span>★ 4,81 no Airbnb</span><span>4 cabanas na serra</span><span>Poços de Caldas · MG</span></div>
+    <h1>TripVila<br>Serra</h1>
+    <p class="sub">Quatro cabanas no alto da serra para respirar fundo, descansar e ir mais devagar.</p>
     <div class="acoes">
-      <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
-      <a class="btn ghost" href="#historia">Começar o passeio</a>
+      <a class="btn" href="#cabanas">Escolher minha cabana</a>
+      <a class="btn ghost" href="#detalhe-cabana">Ver Cabana Lírio</a>
     </div>
   </div>
   <div class="rolar-dica" aria-hidden="true">Role para explorar <i></i></div>
@@ -455,78 +571,46 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
   </div>
 </div>
 
-<!-- ===== CAPÍTULO 1: MANHÃ NA SERRA ===== -->
-<section id="historia" data-tema="manha">
-  <div class="wrap capitulo">
-    <div class="foto-historia reveal-left">
-      <img id="cap1Img" src="" alt="Vista e varanda da Cabana Lírio">
+<!-- ===== SELETOR DAS 4 CABANAS ===== -->
+<section id="cabanas" data-tema="manha">
+  <div class="wrap">
+    <div class="reveal-up">
+      <span class="etiqueta">Escolha seu refúgio</span>
+      <h2>Quatro cabanas, cada uma com seu encanto</h2>
+      <p style="color:var(--muted)">Selecione uma cabana abaixo para explorar os detalhes, as fotos e abrir a reserva no Airbnb sem misturar informações.</p>
     </div>
-    <div class="texto-historia reveal-right">
-      <span class="etiqueta">01 · Manhãs tranquilas</span>
-      <h2>Acorde com o silêncio da montanha e café da manhã incluso</h2>
-      <p>A apenas 13 km do centro de Poços de Caldas — com acesso todo asfaltado — você deixa a pressa para trás e começa o dia sem despertador, com ar puro e vista aberta para a serra.</p>
-      <span class="detalhe-pill">Acesso 100% asfaltado até a cabana</span>
-    </div>
+    <div class="cabanas-grid" id="cabanasGrid"></div>
   </div>
 </section>
 
-<!-- ===== CAPÍTULO 2: ENTARDECER NA HIDRO ===== -->
-<section data-tema="tarde">
-  <div class="wrap capitulo invertido">
-    <div class="foto-historia reveal-right">
-      <img id="cap2Img" src="" alt="Banheira de hidromassagem com vista na Cabana Lírio">
+<!-- ===== DETALHE DINÂMICO DA CABANA ESCOLHIDA ===== -->
+<section id="detalhe-cabana" data-tema="tarde">
+  <div class="wrap">
+    <div class="cabana-header-ativo reveal-up">
+      <div>
+        <span class="etiqueta" id="ativoTag">Cabana em destaque</span>
+        <h2 id="ativoTitulo" style="margin-bottom:.25em">Cabana Lírio</h2>
+        <p id="ativoResumo" style="color:var(--muted)">Banheira SPA, rede na varanda, área para churrasqueira e dias calmos no alto da serra.</p>
+      </div>
+      <a class="btn" id="ativoAirbnb" href="#" target="_blank" rel="noopener">Reservar no Airbnb</a>
     </div>
-    <div class="texto-historia reveal-left">
-      <span class="etiqueta">02 · Fim de tarde dourado</span>
-      <h2>Banheira SPA quente enquanto o sol baixa na serra</h2>
-      <p>Relaxe na hidromassagem privativa ou balance na rede da varanda vendo a luz mudar nas montanhas. Um ritual simples para desacelerar a dois — e seu pet também é bem-vindo.</p>
-      <span class="detalhe-pill">Hidromassagem privativa + rede na varanda</span>
-    </div>
+
+    <div id="capitulosContainer"></div>
   </div>
 </section>
 
-<!-- ===== CAPÍTULO 3: INTERIOR ACONCHEGANTE ===== -->
-<section data-tema="tarde">
-  <div class="wrap capitulo">
-    <div class="foto-historia reveal-left">
-      <img id="cap3Img" src="" alt="Interior aconchegante da Cabana Lírio">
-    </div>
-    <div class="texto-historia reveal-right">
-      <span class="etiqueta">03 · Feita para ficar</span>
-      <h2>Cama queen, cozinha completa e clima perfeito</h2>
-      <p>Por dentro, cada canto foi pensado para acolher: ambiente integrado, ar-condicionado, TV, Wi-Fi e cozinha equipada para preparar um jantar especial sem precisar sair.</p>
-      <span class="detalhe-pill">Cama queen · Ar-condicionado · Cozinha completa</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CAPÍTULO 4: ÁREA PARA CHURRASQUEIRA ===== -->
-<section data-tema="tarde">
-  <div class="wrap capitulo invertido">
-    <div class="foto-historia reveal-right">
-      <img id="cap4Img" src="" alt="Área para churrasqueira da Cabana Lírio">
-    </div>
-    <div class="texto-historia reveal-left">
-      <span class="etiqueta">04 · Área para churrasqueira</span>
-      <h2>Encontros ao ar livre no clima gostoso da serra</h2>
-      <p>Aproveite a área para churrasqueira para reunir quem você gosta ou curtir um churrasco tranquilo sem pressa, cercado pelo ar fresco da montanha.</p>
-      <span class="detalhe-pill">Área para churrasqueira ao ar livre</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== GALERIA COMPLETA ===== -->
+<!-- ===== GALERIA DA CABANA ESCOLHIDA ===== -->
 <section id="galeria" data-tema="manha">
   <div class="wrap">
     <div class="galeria-topo reveal-up">
       <div>
         <span class="etiqueta">Tour Visual</span>
-        <h2>Explore todos os 23 registros</h2>
+        <h2 id="galeriaTitulo">Fotos da Cabana Lírio</h2>
       </div>
       <p style="color:var(--muted)">Toque em qualquer foto para abrir em tela cheia.</p>
     </div>
     <div class="mosaico" id="mosaico"></div>
-    <div class="mais reveal-up"><button class="btn" id="maisBtn" type="button">Mostrar todas as 23 fotos</button></div>
+    <div class="mais reveal-up"><button class="btn" id="maisBtn" type="button">Mostrar todas as fotos</button></div>
   </div>
 </section>
 
@@ -601,11 +685,11 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
   <div class="wrap reveal-scale">
     <h2>Sua escapada na serra começa aqui</h2>
     <p>Escolha as datas no Airbnb e veja o preço exato para o seu período.</p>
-    <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Ver datas e preços no Airbnb</a>
+    <a class="btn" id="finalAirbnb" href="#" target="_blank" rel="noopener">Ver datas e preços no Airbnb</a>
   </div>
 </section>
 
-<footer><div class="wrap">Cabana Lírio · TripVila · Poços de Caldas, MG. Reservas e pagamentos feitos pelo Airbnb.</div></footer>
+<footer><div class="wrap">TripVila · Poços de Caldas, MG. Reservas e pagamentos feitos pelo Airbnb.</div></footer>
 
 <!-- ===== LIGHTBOX ===== -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
@@ -618,46 +702,212 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 
 <script>
 /* =====================================================
-   CONFIGURAÇÃO: ajuste só aqui
+   CONFIGURAÇÃO DAS 4 CABANAS: ajuste aqui
    ===================================================== */
-const LINK_AIRBNB = "https://www.airbnb.com.br/rooms/1587810535744736322";
+const CABANAS = [
+  {
+    id: "lirio",
+    etiqueta: "Cabana 01 · Destaque",
+    nome: "Cabana Lírio",
+    destaqueCurto: "Banheira SPA, rede na varanda, área para churrasqueira e vista da serra.",
+    linkAirbnb: "https://www.airbnb.com.br/rooms/1587810535744736322",
+    pasta: "fotos/",
+    prefixo: "Lirio ",
+    total: 23,
+    extPadrao: "avif",
+    extras: { 5: ["jpeg", "jpg"], 16: ["webp"] },
+    fotoCard: 1,
+    fotoFinal: 4,
+    capitulos: [
+      {
+        foto: 16,
+        etiqueta: "01 · Manhãs tranquilas",
+        titulo: "Acorde com o silêncio da montanha e café da manhã incluso",
+        texto: "A apenas 13 km do centro de Poços de Caldas — com acesso todo asfaltado — você deixa a pressa para trás e começa o dia sem despertador, com ar puro e vista aberta para a serra.",
+        pill: "Acesso 100% asfaltado até a cabana"
+      },
+      {
+        foto: 18,
+        etiqueta: "02 · Fim de tarde dourado",
+        titulo: "Banheira SPA quente enquanto o sol baixa na serra",
+        texto: "Relaxe na hidromassagem privativa ou balance na rede da varanda vendo a luz mudar nas montanhas. Um ritual simples para desacelerar a dois — e seu pet também é bem-vindo.",
+        pill: "Hidromassagem privativa + rede na varanda"
+      },
+      {
+        foto: 22,
+        etiqueta: "03 · Feita para ficar",
+        titulo: "Cama queen, cozinha completa e clima perfeito",
+        texto: "Por dentro, cada canto foi pensado para acolher: ambiente integrado, ar-condicionado, TV, Wi-Fi e cozinha equipada para preparar um jantar especial sem precisar sair.",
+        pill: "Cama queen · Ar-condicionado · Cozinha completa"
+      },
+      {
+        foto: 17,
+        etiqueta: "04 · Área para churrasqueira",
+        titulo: "Encontros ao ar livre no clima gostoso da serra",
+        texto: "Aproveite a área para churrasqueira para reunir quem você gosta ou curtir um churrasco tranquilo sem pressa, cercado pelo ar fresco da montanha.",
+        pill: "Área para churrasqueira ao ar livre"
+      }
+    ]
+  },
+  {
+    id: "cabana-2",
+    etiqueta: "Cabana 02",
+    nome: "Cabana 2",
+    destaqueCurto: "Preencha aqui o destaque desta cabana na serra.",
+    linkAirbnb: "https://www.airbnb.com.br/",
+    pasta: "fotos/cabana-2/",
+    prefixo: "Cabana 2 ",
+    total: 10,
+    extPadrao: "avif",
+    extras: {},
+    fotoCard: 1,
+    fotoFinal: 1,
+    capitulos: [
+      {
+        foto: 1,
+        etiqueta: "01 · Manhãs tranquilas",
+        titulo: "Despertar tranquilo no alto da serra",
+        texto: "Edite este texto com os detalhes específicos da Cabana 2.",
+        pill: "Poços de Caldas · MG"
+      },
+      {
+        foto: 2,
+        etiqueta: "02 · Descanso e lazer",
+        titulo: "Momentos para desacelerar",
+        texto: "Edite este texto com os destaques externos ou de lazer da Cabana 2.",
+        pill: "Vista da serra"
+      },
+      {
+        foto: 3,
+        etiqueta: "03 · Conforto interno",
+        titulo: "Espaço acolhedor para ficar",
+        texto: "Edite este texto com o interior e comodidades da Cabana 2.",
+        pill: "Wi-Fi · Cozinha"
+      },
+      {
+        foto: 4,
+        etiqueta: "04 · Área externa",
+        titulo: "Dias ao ar livre sem pressa",
+        texto: "Edite este texto com os detalhes da área externa da Cabana 2.",
+        pill: "Aceita pets"
+      }
+    ]
+  },
+  {
+    id: "cabana-3",
+    etiqueta: "Cabana 03",
+    nome: "Cabana 3",
+    destaqueCurto: "Preencha aqui o destaque desta cabana na serra.",
+    linkAirbnb: "https://www.airbnb.com.br/",
+    pasta: "fotos/cabana-3/",
+    prefixo: "Cabana 3 ",
+    total: 10,
+    extPadrao: "avif",
+    extras: {},
+    fotoCard: 1,
+    fotoFinal: 1,
+    capitulos: [
+      {
+        foto: 1,
+        etiqueta: "01 · Manhãs tranquilas",
+        titulo: "Despertar tranquilo no alto da serra",
+        texto: "Edite este texto com os detalhes específicos da Cabana 3.",
+        pill: "Poços de Caldas · MG"
+      },
+      {
+        foto: 2,
+        etiqueta: "02 · Descanso e lazer",
+        titulo: "Momentos para desacelerar",
+        texto: "Edite este texto com os destaques externos ou de lazer da Cabana 3.",
+        pill: "Vista da serra"
+      },
+      {
+        foto: 3,
+        etiqueta: "03 · Conforto interno",
+        titulo: "Espaço acolhedor para ficar",
+        texto: "Edite este texto com o interior e comodidades da Cabana 3.",
+        pill: "Wi-Fi · Cozinha"
+      },
+      {
+        foto: 4,
+        etiqueta: "04 · Área externa",
+        titulo: "Dias ao ar livre sem pressa",
+        texto: "Edite este texto com os detalhes da área externa da Cabana 3.",
+        pill: "Aceita pets"
+      }
+    ]
+  },
+  {
+    id: "cabana-4",
+    etiqueta: "Cabana 04",
+    nome: "Cabana 4",
+    destaqueCurto: "Preencha aqui o destaque desta cabana na serra.",
+    linkAirbnb: "https://www.airbnb.com.br/",
+    pasta: "fotos/cabana-4/",
+    prefixo: "Cabana 4 ",
+    total: 10,
+    extPadrao: "avif",
+    extras: {},
+    fotoCard: 1,
+    fotoFinal: 1,
+    capitulos: [
+      {
+        foto: 1,
+        etiqueta: "01 · Manhãs tranquilas",
+        titulo: "Despertar tranquilo no alto da serra",
+        texto: "Edite este texto com os detalhes específicos da Cabana 4.",
+        pill: "Poços de Caldas · MG"
+      },
+      {
+        foto: 2,
+        etiqueta: "02 · Descanso e lazer",
+        titulo: "Momentos para desacelerar",
+        texto: "Edite este texto com os destaques externos ou de lazer da Cabana 4.",
+        pill: "Vista da serra"
+      },
+      {
+        foto: 3,
+        etiqueta: "03 · Conforto interno",
+        titulo: "Espaço acolhedor para ficar",
+        texto: "Edite este texto com o interior e comodidades da Cabana 4.",
+        pill: "Wi-Fi · Cozinha"
+      },
+      {
+        foto: 4,
+        etiqueta: "04 · Área externa",
+        titulo: "Dias ao ar livre sem pressa",
+        texto: "Edite este texto com os detalhes da área externa da Cabana 4.",
+        pill: "Aceita pets"
+      }
+    ]
+  }
+];
 
-const PASTA = "fotos/";
-const PREFIXO = "Lirio ";          // arquivos: "Lirio 1", "Lirio 2" ... "Lirio 23" (e favicon.jpg em fotos/)
-const TOTAL = 23;
-const EXT_PADRAO = "avif";
-const EXTRAS = { 5: ["jpeg", "jpg"], 16: ["webp"] };
 const TALVEZ = ["avif", "webp", "jpeg", "jpg", "png"];
-
-function candidatos(n){
-  const primeiro = EXTRAS[n] || [EXT_PADRAO];
-  const resto = TALVEZ.filter(e => !primeiro.includes(e));
-  return [...primeiro, ...resto].map(e => PASTA + encodeURIComponent(PREFIXO + n) + "." + e);
-}
-const FOTOS = Array.from({length: TOTAL}, (_, i) => candidatos(i + 1)[0]);
-
-function carregar(img, n, aoFalhar){
-  const c = candidatos(n); let k = 0;
-  img.onerror = () => {
-    k++;
-    if (k < c.length) { img.src = c[k]; FOTOS[n - 1] = c[k]; }
-    else if (aoFalhar) aoFalhar();
-  };
-  img.src = c[0]; FOTOS[n - 1] = c[0];
-}
-
 const VISIVEIS_INICIO = 9;
 /* ===================================================== */
 
-document.querySelectorAll("[data-airbnb]").forEach(a => a.href = LINK_AIRBNB);
+function candidatosCabana(cab, n){
+  const primeiro = (cab.extras && cab.extras[n]) || [cab.extPadrao || "avif"];
+  const resto = TALVEZ.filter(e => !primeiro.includes(e));
+  return [...primeiro, ...resto].map(e => cab.pasta + encodeURIComponent(cab.prefixo + n) + "." + e);
+}
 
-/* Distribui fotos principais nos capítulos */
-carregar(document.getElementById("heroImg"), 1);
-carregar(document.getElementById("cap1Img"), 16);
-carregar(document.getElementById("cap2Img"), 18);
-carregar(document.getElementById("cap3Img"), 22);
-carregar(document.getElementById("cap4Img"), 17);
-carregar(document.getElementById("finalImg"), 4);
+function carregarCabana(img, cab, n, onSrc, aoFalhar){
+  const c = candidatosCabana(cab, n);
+  let k = 0;
+  img.onerror = () => {
+    k++;
+    if (k < c.length) {
+      img.src = c[k];
+      if (onSrc) onSrc(c[k]);
+    } else if (aoFalhar) {
+      aoFalhar();
+    }
+  };
+  img.src = c[0];
+  if (onSrc) onSrc(c[0]);
+}
 
 /* 1. MUDANÇA DE ATMOSFERA DO SITE CONFORME O SCROLL */
 const temas = {
@@ -701,7 +951,7 @@ const temaObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll("[data-tema]").forEach(sec => temaObserver.observe(sec));
 
-/* 2. REVELAÇÃO DE ELEMENTOS (CIMA, ESQUERDA, DIREITA, ESCALA) */
+/* 2. REVELAÇÃO DE ELEMENTOS */
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -713,29 +963,26 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right, .reveal-scale").forEach(el => revealObserver.observe(el));
 
-/* 3. PARALLAX CONTÍNUO LIGADO AO SCROLL + BARRA DE PROGRESSO */
+/* 3. PARALLAX CONTÍNUO + BARRA DE PROGRESSO */
 const heroImg = document.getElementById("heroImg");
 const heroTexto = document.getElementById("heroTexto");
 const topbar = document.getElementById("topbar");
 const progresso = document.getElementById("progresso");
-const fotosHistoria = document.querySelectorAll(".foto-historia img");
+let fotosHistoria = [];
 
 function atualizarScroll(){
   const y = window.scrollY;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   progresso.style.width = (maxScroll > 0 ? (y / maxScroll) * 100 : 0) + "%";
 
-  // Mostra barra superior flutuante após sair do topo
   topbar.classList.toggle("on", y > window.innerHeight * 0.65);
 
-  // Parallax no Hero
   if (y < window.innerHeight * 1.2) {
     heroImg.style.transform = `translateY(${y * 0.28}px) scale(${1 + y * 0.00012})`;
     heroTexto.style.transform = `translateY(${y * 0.16}px)`;
     heroTexto.style.opacity = Math.max(0, 1 - y / (window.innerHeight * 0.85));
   }
 
-  // Parallax sutil dentro das fotos dos capítulos
   fotosHistoria.forEach((img) => {
     const rect = img.parentElement.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) {
@@ -747,29 +994,140 @@ function atualizarScroll(){
 window.addEventListener("scroll", atualizarScroll, { passive: true });
 atualizarScroll();
 
-/* 4. GALERIA MOSAICO */
-const mosaico = document.getElementById("mosaico");
-FOTOS.forEach((src, i) => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " de " + FOTOS.length);
-  if (i >= VISIVEIS_INICIO) {
-    b.classList.add("oculta");
-  } else {
-    b.classList.add("reveal-scale");
-    b.style.transitionDelay = ((i % 3) * 80) + "ms";
-  }
-  const img = new Image();
-  img.loading = "lazy"; img.alt = "Cabana Lírio, foto " + (i + 1);
-  carregar(img, i + 1, () => b.remove());
-  b.appendChild(img);
-  b.onclick = () => abrir(i);
-  mosaico.appendChild(b);
-  if (i < VISIVEIS_INICIO) revealObserver.observe(b);
-});
+/* Foto inicial do Hero (Cabana Lírio foto 1) */
+carregarCabana(heroImg, CABANAS[0], 1);
 
+/* 4. RENDERIZAÇÃO DAS 4 CABANAS E DA CABANA ATIVA */
+const cabanasGrid = document.getElementById("cabanasGrid");
+const capitulosContainer = document.getElementById("capitulosContainer");
+const mosaico = document.getElementById("mosaico");
 const maisBtn = document.getElementById("maisBtn");
-if (FOTOS.length <= VISIVEIS_INICIO) maisBtn.parentElement.remove();
+const maisWrap = maisBtn.parentElement;
+
+let fotosAtuais = [];
+let cabanaAtivaId = CABANAS[0].id;
+
+function montarCardsCabanas(){
+  cabanasGrid.innerHTML = "";
+  CABANAS.forEach((cab, idx) => {
+    const card = document.createElement("article");
+    card.className = "cabana-card reveal-up" + (cab.id === cabanaAtivaId ? " ativa" : "");
+    card.style.setProperty("--d", (idx * 80) + "ms");
+
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.alt = cab.nome;
+    carregarCabana(img, cab, cab.fotoCard || 1);
+    thumb.appendChild(img);
+
+    const corpo = document.createElement("div");
+    corpo.className = "corpo";
+    corpo.innerHTML = `
+      <span class="tag-cabana">${cab.etiqueta}</span>
+      <h3>${cab.nome}</h3>
+      <p>${cab.destaqueCurto}</p>
+      <div class="card-acoes">
+        <button type="button" class="btn-escolher">${cab.id === cabanaAtivaId ? "Visualizando" : "Ver cabana"}</button>
+        <a class="link-direto" href="${cab.linkAirbnb}" target="_blank" rel="noopener">Airbnb</a>
+      </div>
+    `;
+
+    corpo.querySelector(".btn-escolher").onclick = () => {
+      selecionarCabana(cab.id, true);
+    };
+
+    card.appendChild(thumb);
+    card.appendChild(corpo);
+    cabanasGrid.appendChild(card);
+    revealObserver.observe(card);
+  });
+}
+
+function selecionarCabana(id, rolarParaDetalhe){
+  const cab = CABANAS.find(c => c.id === id) || CABANAS[0];
+  cabanaAtivaId = cab.id;
+
+  document.getElementById("ativoTag").textContent = cab.etiqueta;
+  document.getElementById("ativoTitulo").textContent = cab.nome;
+  document.getElementById("ativoResumo").textContent = cab.destaqueCurto;
+  document.getElementById("galeriaTitulo").textContent = "Fotos · " + cab.nome;
+
+  ["navAirbnb", "ativoAirbnb", "finalAirbnb"].forEach(elId => {
+    document.getElementById(elId).href = cab.linkAirbnb;
+  });
+
+  carregarCabana(document.getElementById("finalImg"), cab, cab.fotoFinal || 1);
+
+  /* Capítulos */
+  capitulosContainer.innerHTML = "";
+  cab.capitulos.forEach((cap, idx) => {
+    const row = document.createElement("div");
+    row.className = "capitulo" + (idx % 2 === 1 ? " invertido" : "");
+
+    const fotoBox = document.createElement("div");
+    fotoBox.className = "foto-historia " + (idx % 2 === 1 ? "reveal-right" : "reveal-left");
+    const img = document.createElement("img");
+    img.alt = cap.titulo;
+    carregarCabana(img, cab, cap.foto);
+    fotoBox.appendChild(img);
+
+    const textoBox = document.createElement("div");
+    textoBox.className = "texto-historia " + (idx % 2 === 1 ? "reveal-left" : "reveal-right");
+    textoBox.innerHTML = `
+      <span class="etiqueta">${cap.etiqueta}</span>
+      <h2>${cap.titulo}</h2>
+      <p>${cap.texto}</p>
+      <span class="detalhe-pill">${cap.pill}</span>
+    `;
+
+    row.appendChild(fotoBox);
+    row.appendChild(textoBox);
+    capitulosContainer.appendChild(row);
+    revealObserver.observe(fotoBox);
+    revealObserver.observe(textoBox);
+  });
+
+  fotosHistoria = Array.from(capitulosContainer.querySelectorAll(".foto-historia img"));
+  atualizarScroll();
+
+  /* Galeria da cabana ativa */
+  fotosAtuais = Array.from({ length: cab.total }, (_, i) => candidatosCabana(cab, i + 1)[0]);
+  mosaico.innerHTML = "";
+  mosaico.appendChild(maisWrap);
+  maisWrap.style.display = cab.total > VISIVEIS_INICIO ? "" : "none";
+
+  const fragment = document.createDocumentFragment();
+  fotosAtuais.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " de " + fotosAtuais.length);
+    if (i >= VISIVEIS_INICIO) {
+      b.classList.add("oculta");
+    } else {
+      b.classList.add("reveal-scale");
+      b.style.transitionDelay = ((i % 3) * 80) + "ms";
+    }
+    const img = new Image();
+    img.loading = "lazy";
+    img.alt = cab.nome + ", foto " + (i + 1);
+    carregarCabana(img, cab, i + 1, (srcFinal) => { fotosAtuais[i] = srcFinal; }, () => b.remove());
+    b.appendChild(img);
+    b.onclick = () => abrir(i);
+    fragment.appendChild(b);
+    if (i < VISIVEIS_INICIO) revealObserver.observe(b);
+  });
+  mosaico.insertBefore(fragment, maisWrap);
+  maisBtn.textContent = `Mostrar todas as ${cab.total} fotos`;
+
+  montarCardsCabanas();
+
+  if (rolarParaDetalhe) {
+    document.getElementById("detalhe-cabana").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
 maisBtn.onclick = () => {
   mosaico.querySelectorAll(".oculta").forEach((el, idx) => {
     el.classList.remove("oculta");
@@ -777,17 +1135,18 @@ maisBtn.onclick = () => {
     el.style.transitionDelay = ((idx % 3) * 70) + "ms";
     requestAnimationFrame(() => el.classList.add("in-view"));
   });
-  maisBtn.parentElement.remove();
+  maisWrap.style.display = "none";
 };
 
 /* 5. LIGHTBOX */
 const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbC = document.getElementById("lbC");
 let atual = 0;
 function mostrar(i){
-  atual = (i + FOTOS.length) % FOTOS.length;
-  lbImg.src = FOTOS[atual];
-  lbImg.alt = "Cabana Lírio, foto " + (atual + 1);
-  lbC.textContent = (atual + 1) + " / " + FOTOS.length;
+  if (!fotosAtuais.length) return;
+  atual = (i + fotosAtuais.length) % fotosAtuais.length;
+  lbImg.src = fotosAtuais[atual];
+  lbImg.alt = "Foto " + (atual + 1);
+  lbC.textContent = (atual + 1) + " / " + fotosAtuais.length;
 }
 function abrir(i){ mostrar(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; document.getElementById("lbX").focus(); }
 function fechar(){ lb.classList.remove("on"); document.body.style.overflow = ""; }
@@ -818,6 +1177,9 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   }
 }), {threshold: .35});
 io.observe(document.getElementById("barras"));
+
+/* Inicializa com a Cabana Lírio */
+selecionarCabana(CABANAS[0].id, false);
 </script>
 </body>
 </html>
