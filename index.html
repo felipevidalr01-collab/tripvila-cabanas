@@ -8,13 +8,13 @@
 <meta property="og:title" content="Cabana Lírio TripVila · Poços de Caldas">
 <meta property="og:description" content="Hidromassagem, rede e vista para a serra. Café incluso.">
 <meta property="og:type" content="website">
-<!-- Prévia do WhatsApp/Instagram: use um JPG (AVIF não aparece). Coloque a URL completa, ex.: https://seusite.com/favicon.jpg -->
-<meta property="og:image" content="https://SEU-SITE/favicon.jpg">
+<!-- Prévia do WhatsApp/Instagram: use um JPG (AVIF não aparece). Coloque a URL completa, ex.: https://seusite.com/fotos/favicon.jpg -->
+<meta property="og:image" content="https://SEU-SITE/fotos/favicon.jpg">
 
 <!-- Favicon oficial TripVila -->
-<link rel="icon" type="image/jpeg" href="favicon.jpg?v=3">
-<link rel="shortcut icon" type="image/jpeg" href="favicon.jpg?v=3">
-<link rel="apple-touch-icon" href="favicon.jpg?v=3">
+<link rel="icon" type="image/jpeg" href="fotos/favicon.jpg?v=4">
+<link rel="shortcut icon" type="image/jpeg" href="fotos/favicon.jpg?v=4">
+<link rel="apple-touch-icon" href="fotos/favicon.jpg?v=4">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
 <style>
 :root{
   --noite:#13211a; --musgo:#2c4636; --bruma:#e8eee8; --papel:#f6f8f5;
-  --brasa:#e3a24f; --texto:#1c2a22; --suave:#5b6b61;
+  --brasa:#e3a24f; --zap:#25d366; --texto:#1c2a22; --suave:#5b6b61;
   --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,10 +36,13 @@ section{padding:clamp(56px,9vw,112px) 0}
 h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.1;margin-bottom:.6em;max-width:18ch}
 p{max-width:62ch}
 
-.btn{display:inline-block;background:var(--brasa);color:#1a1208;font-weight:700;padding:16px 30px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brasa);color:#1a1208;font-weight:700;padding:16px 30px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{background:#efb460;transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.zap{background:var(--zap);color:#0b2415}
+.btn.zap:hover{background:#34e075}
+.btn svg{width:20px;height:20px;flex:none}
 
 /* HERO */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--noite);padding:0 0 clamp(40px,8vw,80px);overflow:hidden}
@@ -101,6 +104,7 @@ p{max-width:62ch}
 .card-host dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:16px}
 .card-host dt{color:var(--suave)}
 .card-host dd{font-weight:700}
+.card-host .zap-acao{margin-top:20px}
 
 /* CTA FINAL */
 .final{position:relative;color:#fff;text-align:center;background:var(--musgo);overflow:hidden}
@@ -108,11 +112,13 @@ p{max-width:62ch}
 .final .wrap{position:relative}
 .final h2{margin-inline:auto;max-width:16ch}
 .final p{margin:0 auto 30px}
+.final .acoes-final{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;padding:26px 0 90px;text-align:center}
 
-/* FLUTUANTE */
-.flutua{position:fixed;right:16px;bottom:16px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
-.flutua.on{opacity:1;pointer-events:auto;transform:none}
+/* FLUTUANTES */
+.flutua-grupo{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+.flutua-grupo.on{opacity:1;pointer-events:auto;transform:none}
+.flutua-grupo .btn{box-shadow:0 10px 30px rgba(0,0,0,.35);padding:13px 20px;font-size:.95rem}
 
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;background:rgba(8,14,10,.96);z-index:100;display:none;align-items:center;justify-content:center;touch-action:pan-y}
@@ -129,6 +135,7 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
   .mosaico{columns:2 140px;column-gap:10px}
   .mosaico button{margin-bottom:10px;border-radius:10px}
   .lb .p,.lb .n{top:auto;bottom:14px}
+  .flutua-grupo .btn{padding:12px 15px;font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -144,6 +151,10 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
     <p class="sub">Banheira SPA, rede e uma vista que silencia. Alto da serra, Poços de Caldas.</p>
     <div class="acoes">
       <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
+      <a class="btn zap" href="#" data-whatsapp target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+        Falar no WhatsApp
+      </a>
       <a class="btn ghost" href="#galeria">Ver as fotos</a>
     </div>
   </div>
@@ -243,6 +254,12 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
         <dt>Resposta</dt><dd>Em até 1 hora</dd>
         <dt>Idiomas</dt><dd>Português e inglês</dd>
       </dl>
+      <div class="zap-acao">
+        <a class="btn zap" href="#" data-whatsapp target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+          Tirar dúvida no WhatsApp
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -252,14 +269,23 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
   <img id="finalImg" src="" alt="" aria-hidden="true">
   <div class="wrap">
     <h2>Sua escapada na serra começa aqui</h2>
-    <p>Escolha as datas no Airbnb e veja o preço exato para o seu período.</p>
-    <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Ver datas e preços no Airbnb</a>
+    <p>Escolha as datas no Airbnb e veja o preço exato para o seu período, ou fale diretamente pelo WhatsApp.</p>
+    <div class="acoes-final">
+      <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Ver datas e preços no Airbnb</a>
+      <a class="btn zap" href="#" data-whatsapp target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.07c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+        WhatsApp
+      </a>
+    </div>
   </div>
 </section>
 
 <footer><div class="wrap">Cabana Lírio · TripVila · Poços de Caldas, MG. Reservas e pagamentos feitos pelo Airbnb.</div></footer>
 
-<a class="btn flutua" id="flutua" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
+<div class="flutua-grupo" id="flutua">
+  <a class="btn zap" href="#" data-whatsapp target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
+</div>
 
 <!-- ===== LIGHTBOX ===== -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
@@ -275,9 +301,11 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
    CONFIGURAÇÃO: ajuste só aqui
    ===================================================== */
 const LINK_AIRBNB = "https://www.airbnb.com.br/rooms/1587810535744736322";
+const NUMERO_WHATSAPP = "5535999999999"; // DDI + DDD + número (apenas dígitos)
+const MENSAGEM_WHATSAPP = "Olá! Vi o site da Cabana Lírio TripVila e gostaria de mais informações sobre disponibilidade.";
 
 const PASTA = "fotos/";
-const PREFIXO = "Lirio ";          // arquivos: "Lirio 1", "Lirio 2" ... "Lirio 23"
+const PREFIXO = "Lirio ";          // arquivos: "Lirio 1", "Lirio 2" ... "Lirio 23" (e favicon.jpg em fotos/)
 const TOTAL = 23;
 const EXT_PADRAO = "avif";          // a maioria é .avif
 const EXTRAS = { 5: ["jpeg", "jpg"], 16: ["webp"] }; // exceções por número
@@ -303,7 +331,10 @@ function carregar(img, n, aoFalhar){
 const VISIVEIS_INICIO = 9;
 /* ===================================================== */
 
+const linkZap = `https://wa.me/${NUMERO_WHATSAPP.replace(/\D/g, "")}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
 document.querySelectorAll("[data-airbnb]").forEach(a => a.href = LINK_AIRBNB);
+document.querySelectorAll("[data-whatsapp]").forEach(a => a.href = linkZap);
+
 carregar(document.getElementById("heroImg"), 1);
 carregar(document.getElementById("finalImg"), 5);
 
@@ -367,7 +398,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold: .4});
 io.observe(document.getElementById("barras"));
 
-/* Botão flutuante */
+/* Botões flutuantes */
 const flutua = document.getElementById("flutua");
 const toggle = () => flutua.classList.toggle("on", scrollY > innerHeight * .8);
 addEventListener("scroll", toggle, {passive:true}); toggle();
