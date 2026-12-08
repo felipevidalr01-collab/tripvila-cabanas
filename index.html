@@ -21,116 +21,295 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --noite:#13211a; --musgo:#2c4636; --bruma:#e8eee8; --papel:#f6f8f5;
-  --brasa:#e3a24f; --texto:#1c2a22; --suave:#5b6b61;
-  --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+  --noite:#16241c;
+  --musgo:#253b2e;
+  --pinho:#3d5b48;
+  --bruma:#ece8df;
+  --papel:#f7f4ee;
+  --brasa:#d99642;
+  --texto:#1e2b23;
+  --suave:#5d6c62;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Hanken Grotesk',system-ui,sans-serif;
+  --curva:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--texto);background:var(--papel);line-height:1.6;font-size:17px}
+body{
+  font-family:var(--sans);
+  color:var(--texto);
+  background:var(--papel);
+  line-height:1.68;
+  font-size:17px;
+  overflow-x:hidden;
+}
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
 .wrap{width:min(1120px,92%);margin-inline:auto}
-section{padding:clamp(56px,9vw,112px) 0}
-h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.1;margin-bottom:.6em;max-width:18ch}
-p{max-width:62ch}
+section{padding:clamp(68px,10vw,128px) 0}
+h2{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2rem,4.4vw,3.1rem);
+  line-height:1.12;
+  margin-bottom:.65em;
+  max-width:18ch;
+}
+p{max-width:60ch}
 
-.btn{display:inline-block;background:var(--brasa);color:#1a1208;font-weight:700;padding:16px 30px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
-.btn:hover{background:#efb460;transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
-.btn.ghost:hover{background:rgba(255,255,255,.12)}
+/* REVELAÇÃO SUAVE AO ROLAR */
+.revelar{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .85s var(--curva),transform .85s var(--curva);
+  transition-delay:var(--delay,0ms);
+  will-change:opacity,transform;
+}
+.revelar.visivel{
+  opacity:1;
+  transform:none;
+}
+
+.btn{
+  display:inline-block;
+  background:var(--brasa);
+  color:#1c1308;
+  font-weight:700;
+  padding:16px 32px;
+  border-radius:999px;
+  text-decoration:none;
+  box-shadow:0 8px 24px rgba(217,150,66,.22);
+  transition:transform .3s var(--curva),background .25s ease,box-shadow .3s var(--curva);
+}
+.btn:hover{
+  background:#e6a654;
+  transform:translateY(-3px);
+  box-shadow:0 14px 28px rgba(217,150,66,.3);
+}
+.btn.ghost{
+  background:rgba(247,244,238,.06);
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.45);
+  box-shadow:none;
+}
+.btn.ghost:hover{
+  background:rgba(255,255,255,.15);
+  border-color:rgba(255,255,255,.75);
+}
 
 /* HERO */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--noite);padding:0 0 clamp(40px,8vw,80px);overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,33,26,.35) 0%,rgba(19,33,26,.12) 35%,rgba(19,33,26,.9) 100%)}
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:flex-end;
+  color:#fff;
+  background:var(--noite);
+  padding:0 0 clamp(44px,8vw,84px);
+  overflow:hidden;
+}
+.hero>img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:zoom 16s var(--curva) both;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(22,36,28,.35) 0%,
+    rgba(22,36,28,.14) 38%,
+    rgba(22,36,28,.9) 100%
+  );
+}
 .hero .wrap{position:relative;z-index:2}
-.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3.4rem,13vw,9rem);line-height:.92;letter-spacing:-.03em;animation:subir 1s .2s both}
-.hero .sub{font-size:clamp(1.1rem,2.4vw,1.5rem);max-width:30ch;margin:20px 0 30px;animation:subir 1s .45s both}
-.hero .acoes{display:flex;gap:14px;flex-wrap:wrap;animation:subir 1s .7s both}
-.selos{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;animation:subir 1s .1s both}
-.selos span{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:7px 15px;border-radius:999px;font-size:.9rem;font-weight:500}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:800;
+  font-size:clamp(3.4rem,13vw,9rem);
+  line-height:.92;
+  letter-spacing:-.03em;
+  animation:subir 1.05s .18s var(--curva) both;
+}
+.hero .sub{
+  font-size:clamp(1.1rem,2.4vw,1.5rem);
+  max-width:32ch;
+  margin:20px 0 32px;
+  color:rgba(255,255,255,.92);
+  animation:subir 1.05s .38s var(--curva) both;
+}
+.hero .acoes{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  animation:subir 1.05s .58s var(--curva) both;
+}
+.selos{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+  animation:subir .95s .05s var(--curva) both;
+}
+.selos span{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.16);
+  padding:7px 16px;
+  border-radius:999px;
+  font-size:.9rem;
+  font-weight:500;
+}
 @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
 /* FAIXA */
-.faixa{background:var(--noite);color:#fff;padding:26px 0}
-.faixa ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between}
-.faixa li{font-weight:500;display:flex;align-items:center;gap:10px}
+.faixa{background:var(--noite);color:#fff;padding:28px 0;border-top:1px solid rgba(255,255,255,.06)}
+.faixa ul{list-style:none;display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between}
+.faixa li{font-weight:500;display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.94)}
 .faixa svg{width:22px;height:22px;stroke:var(--brasa);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* GALERIA */
-.galeria-topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-.mosaico{columns:3 260px;column-gap:14px}
-.mosaico button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:var(--bruma);border-radius:14px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
-.mosaico img{width:100%;height:auto;transition:transform .5s}
-.mosaico button:hover img{transform:scale(1.05)}
+.galeria-topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.mosaico{columns:3 260px;column-gap:16px}
+.mosaico button{
+  display:block;
+  width:100%;
+  margin:0 0 16px;
+  padding:0;
+  border:0;
+  background:var(--bruma);
+  border-radius:16px;
+  overflow:hidden;
+  cursor:zoom-in;
+  break-inside:avoid;
+  box-shadow:0 6px 20px rgba(22,36,28,.06);
+  transition:transform .45s var(--curva),box-shadow .45s var(--curva);
+}
+.mosaico button:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 30px rgba(22,36,28,.12);
+}
+.mosaico img{width:100%;height:auto;transition:transform .65s var(--curva)}
+.mosaico button:hover img{transform:scale(1.04)}
 .mosaico button.oculta{display:none}
-.mais{text-align:center;margin-top:24px}
-.mais .btn{background:var(--noite);color:#fff;cursor:pointer;border:0}
-.mais .btn:hover{background:var(--musgo)}
+.mais{text-align:center;margin-top:28px}
+.mais .btn{background:var(--musgo);color:#fff;cursor:pointer;border:0;box-shadow:0 8px 22px rgba(37,59,46,.18)}
+.mais .btn:hover{background:var(--pinho)}
 
 /* EXPERIÊNCIA */
 .exp{background:var(--bruma)}
-.exp .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}
-.exp h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:8px;line-height:1.2}
-.exp .trio>div{border-top:3px solid var(--brasa);padding-top:18px}
+.exp .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(24px,4vw,52px);margin-top:46px}
+.exp .trio>div{
+  background:rgba(255,255,255,.55);
+  border-top:3px solid var(--brasa);
+  border-radius:0 0 16px 16px;
+  padding:22px 24px 26px;
+  box-shadow:0 6px 20px rgba(22,36,28,.04);
+}
+.exp h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:10px;line-height:1.2}
+.exp .trio p{color:var(--suave);font-size:.98rem}
 
 /* COMODIDADES */
-.coms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:30px;list-style:none}
-.coms li{background:#fff;border:1px solid #dbe4dc;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px;font-weight:500}
-.coms svg{width:22px;height:22px;stroke:var(--musgo);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.coms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:34px;list-style:none}
+.coms li{
+  background:#fff;
+  border:1px solid #e1dcd1;
+  border-radius:14px;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:500;
+  box-shadow:0 4px 14px rgba(22,36,28,.04);
+  transition:transform .35s var(--curva),border-color .3s ease;
+}
+.coms li:hover{transform:translateY(-3px);border-color:rgba(217,150,66,.55)}
+.coms svg{width:22px;height:22px;stroke:var(--pinho);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* AVALIAÇÕES */
 .aval{background:var(--noite);color:#fff}
-.aval .grade{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:center}
+.aval .grade{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,84px);align-items:center}
 .nota{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,16vw,10rem);line-height:.9;color:var(--brasa)}
-.aval .pref{margin-top:14px;font-weight:500}
-.barras{display:grid;gap:14px}
-.barra{display:grid;grid-template-columns:150px 1fr 36px;gap:14px;align-items:center;font-size:.95rem}
+.aval .pref{margin-top:16px;font-weight:500;color:rgba(255,255,255,.88)}
+.barras{display:grid;gap:15px}
+.barra{display:grid;grid-template-columns:155px 1fr 36px;gap:14px;align-items:center;font-size:.95rem}
 .barra i{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
-.barra i b{display:block;height:100%;width:0;background:var(--brasa);border-radius:8px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.chips span{border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;font-size:.92rem}
+.barra i b{display:block;height:100%;width:0;background:var(--brasa);border-radius:8px;transition:width 1.35s var(--curva)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.chips span{
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.04);
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:.92rem;
+}
 
 /* ANFITRIÃO / LOCAL */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
-.card-host{background:#fff;border:1px solid #dbe4dc;border-radius:18px;padding:28px}
-.card-host h3{font-family:var(--serif);font-size:1.6rem;margin-bottom:6px}
-.card-host dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.duo>div:first-child p{color:var(--suave)}
+.card-host{
+  background:#fff;
+  border:1px solid #e1dcd1;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 10px 28px rgba(22,36,28,.06);
+}
+.card-host h3{font-family:var(--serif);font-size:1.65rem;margin-bottom:8px}
+.card-host>p{color:var(--suave)}
+.card-host dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:18px;padding-top:16px;border-top:1px solid #ece8df}
 .card-host dt{color:var(--suave)}
 .card-host dd{font-weight:700}
 
 /* CTA FINAL */
 .final{position:relative;color:#fff;text-align:center;background:var(--musgo);overflow:hidden}
-.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24}
 .final .wrap{position:relative}
 .final h2{margin-inline:auto;max-width:16ch}
-.final p{margin:0 auto 30px}
-footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;padding:26px 0 90px;text-align:center}
+.final p{margin:0 auto 32px;color:rgba(255,255,255,.9)}
+footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padding:28px 0 92px;text-align:center}
 
 /* FLUTUANTE */
-.flutua{position:fixed;right:16px;bottom:16px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+.flutua{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:50;
+  box-shadow:0 12px 30px rgba(0,0,0,.32);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(20px);
+  transition:opacity .35s var(--curva),transform .35s var(--curva),background .25s ease;
+}
 .flutua.on{opacity:1;pointer-events:auto;transform:none}
+.flutua.on:hover{transform:translateY(-3px)}
 
 /* LIGHTBOX */
-.lb{position:fixed;inset:0;background:rgba(8,14,10,.96);z-index:100;display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb{position:fixed;inset:0;background:rgba(12,20,15,.95);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;touch-action:pan-y}
 .lb.on{display:flex}
-.lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:6px}
-.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer;transition:background .2s}
 .lb button:hover{background:rgba(255,255,255,.25)}
 .lb .x{top:16px;right:16px}.lb .p{left:14px;top:50%}.lb .n{right:14px;top:50%}
-.lb .cont{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem;opacity:.8}
+.lb .cont{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem;opacity:.82}
 
 @media(max-width:760px){
   .aval .grade,.duo{grid-template-columns:1fr}
   .barra{grid-template-columns:120px 1fr 34px}
-  .mosaico{columns:2 140px;column-gap:10px}
-  .mosaico button{margin-bottom:10px;border-radius:10px}
+  .mosaico{columns:2 140px;column-gap:12px}
+  .mosaico button{margin-bottom:12px;border-radius:12px}
   .lb .p,.lb .n{top:auto;bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .revelar{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -141,10 +320,10 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
   <div class="wrap">
     <div class="selos"><span>★ 4,81 no Airbnb</span><span>Superhost</span><span>Café incluso</span></div>
     <h1>Cabana<br>Lírio</h1>
-    <p class="sub">Banheira SPA, rede e uma vista que silencia. Alto da serra, Poços de Caldas.</p>
+    <p class="sub">Banheira SPA, rede na varanda e dias calmos no alto da serra em Poços de Caldas.</p>
     <div class="acoes">
       <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
-      <a class="btn ghost" href="#galeria">Ver as fotos</a>
+      <a class="btn ghost" href="#galeria">Explorar a cabana</a>
     </div>
   </div>
 </header>
@@ -153,11 +332,11 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
 <div class="faixa">
   <div class="wrap">
     <ul>
-      <li><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Hidromassagem</li>
-      <li><svg viewBox="0 0 24 24"><path d="m3 19 6-10 4 6 3-4 5 8z"/></svg>Vista da serra</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2"/></svg>Café incluso</li>
-      <li><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita pets</li>
-      <li><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>Wi-Fi</li>
+      <li class="revelar" style="--delay:0ms"><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Hidromassagem</li>
+      <li class="revelar" style="--delay:70ms"><svg viewBox="0 0 24 24"><path d="m3 19 6-10 4 6 3-4 5 8z"/></svg>Vista da serra</li>
+      <li class="revelar" style="--delay:140ms"><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2"/></svg>Café incluso</li>
+      <li class="revelar" style="--delay:210ms"><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita pets</li>
+      <li class="revelar" style="--delay:280ms"><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>Wi-Fi</li>
     </ul>
   </div>
 </div>
@@ -165,24 +344,37 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
 <!-- ===== GALERIA ===== -->
 <section id="galeria">
   <div class="wrap">
-    <div class="galeria-topo">
-      <h2>Veja o lugar antes de chegar</h2>
-      <p style="color:var(--suave)">Toque em qualquer foto para ampliar.</p>
+    <div class="galeria-topo revelar">
+      <div>
+        <h2>Sinta o clima antes de chegar</h2>
+        <p style="color:var(--suave)">Cada cantinho foi pensado para desacelerar. Toque em qualquer foto para ampliar.</p>
+      </div>
     </div>
     <div class="mosaico" id="mosaico"></div>
-    <div class="mais"><button class="btn" id="maisBtn" type="button">Mostrar todas as 23 fotos</button></div>
+    <div class="mais revelar"><button class="btn" id="maisBtn" type="button">Mostrar todas as 23 fotos</button></div>
   </div>
 </section>
 
 <!-- ===== EXPERIÊNCIA ===== -->
 <section class="exp">
   <div class="wrap">
-    <h2>Um refúgio no alto da serra</h2>
-    <p>A cabana fica a 13 km do centro de Poços de Caldas, com acesso todo asfaltado. Perto o bastante para ir à cidade, longe o bastante para ouvir o silêncio.</p>
+    <div class="revelar">
+      <h2>Um refúgio acolhedor no alto da serra</h2>
+      <p style="color:var(--suave)">A cabana fica a 13 km do centro de Poços de Caldas, com acesso todo asfaltado. Perto o bastante para passear na cidade, longe o bastante para ouvir a brisa e o silêncio.</p>
+    </div>
     <div class="trio">
-      <div><h3>Banheira SPA com vista</h3><p>Relaxe na hidromassagem olhando para a montanha, ou balance na rede ao fim da tarde.</p></div>
-      <div><h3>Espaço para ficar</h3><p>Ambiente integrado, quarto com cama queen, ar-condicionado e uma ampla área externa.</p></div>
-      <div><h3>Cozinha completa e café incluso</h3><p>Cozinhe o que quiser e comece o dia com o café da manhã da casa.</p></div>
+      <div class="revelar" style="--delay:60ms">
+        <h3>Banheira SPA com vista</h3>
+        <p>Termine o dia na hidromassagem olhando para a serra ou estenda-se na rede enquanto a luz da tarde muda.</p>
+      </div>
+      <div class="revelar" style="--delay:160ms">
+        <h3>Conforto que abraça</h3>
+        <p>Ambiente integrado, cama queen aconchegante, ar-condicionado e área externa convidativa para ficar sem pressa.</p>
+      </div>
+      <div class="revelar" style="--delay:260ms">
+        <h3>Manhãs com café incluso</h3>
+        <p>Cozinha equipada para preparar o que você gosta e começar o dia com o café da manhã da casa.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -190,17 +382,20 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
 <!-- ===== COMODIDADES ===== -->
 <section>
   <div class="wrap">
-    <h2>O que a cabana oferece</h2>
+    <div class="revelar">
+      <h2>Tudo pronto para te receber</h2>
+      <p style="color:var(--suave)">Detalhes práticos e acolhedores para você aproveitar cada hora da estadia.</p>
+    </div>
     <ul class="coms">
-      <li><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Banheira de hidromassagem</li>
-      <li><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg>Cozinha completa</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7 5 17"/></svg>Ar-condicionado</li>
-      <li><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/></svg>Wi-Fi</li>
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Espaço de trabalho</li>
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3l4 3 4-3"/></svg>TV</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 16V8l2-3h12l2 3v8zM4 16v3M20 16v3M8 12h.01M16 12h.01"/></svg>Estacionamento gratuito</li>
-      <li><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita animais</li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Câmeras na área externa</li>
+      <li class="revelar" style="--delay:30ms"><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Banheira de hidromassagem</li>
+      <li class="revelar" style="--delay:60ms"><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg>Cozinha completa</li>
+      <li class="revelar" style="--delay:90ms"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7 5 17"/></svg>Ar-condicionado</li>
+      <li class="revelar" style="--delay:120ms"><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>Wi-Fi</li>
+      <li class="revelar" style="--delay:150ms"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Espaço de trabalho</li>
+      <li class="revelar" style="--delay:180ms"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3l4 3 4-3"/></svg>TV</li>
+      <li class="revelar" style="--delay:210ms"><svg viewBox="0 0 24 24"><path d="M4 16V8l2-3h12l2 3v8zM4 16v3M20 16v3M8 12h.01M16 12h.01"/></svg>Estacionamento gratuito</li>
+      <li class="revelar" style="--delay:240ms"><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita animais</li>
+      <li class="revelar" style="--delay:270ms"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Câmeras na área externa</li>
     </ul>
   </div>
 </section>
@@ -209,11 +404,11 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
 <section class="aval">
   <div class="wrap">
     <div class="grade">
-      <div>
+      <div class="revelar">
         <div class="nota">4,81</div>
         <p class="pref">de 5, em 37 avaliações. Preferido dos hóspedes no Airbnb.</p>
       </div>
-      <div class="barras" id="barras">
+      <div class="barras revelar" style="--delay:120ms" id="barras">
         <div class="barra"><span>Limpeza</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
         <div class="barra"><span>Exatidão do anúncio</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
         <div class="barra"><span>Check-in</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
@@ -222,7 +417,7 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
         <div class="barra"><span>Custo-benefício</span><i><b data-v="4.8"></b></i><span>4,8</span></div>
       </div>
     </div>
-    <div class="chips">
+    <div class="chips revelar" style="--delay:220ms">
       <span>Hospitalidade</span><span>Limpeza</span><span>Espaço interno</span><span>Conforto</span><span>Vista</span><span>Cozinha</span><span>Café da manhã</span>
     </div>
   </div>
@@ -231,11 +426,11 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
 <!-- ===== LOCAL + ANFITRIÃO ===== -->
 <section>
   <div class="wrap duo">
-    <div>
+    <div class="revelar">
       <h2>Onde você estará</h2>
       <p>No alto das serras de Poços de Caldas, em Minas Gerais, a cerca de 13 km do centro. A localização exata é enviada pelo Airbnb depois da reserva confirmada.</p>
     </div>
-    <div class="card-host">
+    <div class="card-host revelar" style="--delay:140ms">
       <h3>Anfitrião: Rogerio</h3>
       <p>Superhost com 6 anos de hospedagem, junto da coanfitriã Talita.</p>
       <dl>
@@ -250,7 +445,7 @@ footer{background:var(--noite);color:rgba(255,255,255,.6);font-size:.85rem;paddi
 <!-- ===== CTA FINAL ===== -->
 <section class="final">
   <img id="finalImg" src="" alt="" aria-hidden="true">
-  <div class="wrap">
+  <div class="wrap revelar">
     <h2>Sua escapada na serra começa aqui</h2>
     <p>Escolha as datas no Airbnb e veja o preço exato para o seu período.</p>
     <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Ver datas e preços no Airbnb</a>
@@ -308,24 +503,48 @@ document.querySelectorAll("[data-airbnb]").forEach(a => a.href = LINK_AIRBNB);
 carregar(document.getElementById("heroImg"), 1);
 carregar(document.getElementById("finalImg"), 5);
 
+/* Observador para revelar elementos ao rolar */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visivel");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+document.querySelectorAll(".revelar").forEach((el) => revealObserver.observe(el));
+
 /* Galeria */
 const mosaico = document.getElementById("mosaico");
 FOTOS.forEach((src, i) => {
   const b = document.createElement("button");
   b.type = "button";
   b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " de " + FOTOS.length);
-  if (i >= VISIVEIS_INICIO) b.classList.add("oculta");
+  if (i >= VISIVEIS_INICIO) {
+    b.classList.add("oculta");
+  } else {
+    b.classList.add("revelar");
+    b.style.setProperty("--delay", ((i % 3) * 80) + "ms");
+  }
   const img = new Image();
   img.loading = "lazy"; img.alt = "Cabana Lírio, foto " + (i + 1);
   carregar(img, i + 1, () => b.remove());
   b.appendChild(img);
   b.onclick = () => abrir(i);
   mosaico.appendChild(b);
+  if (i < VISIVEIS_INICIO) revealObserver.observe(b);
 });
+
 const maisBtn = document.getElementById("maisBtn");
 if (FOTOS.length <= VISIVEIS_INICIO) maisBtn.parentElement.remove();
 maisBtn.onclick = () => {
-  mosaico.querySelectorAll(".oculta").forEach(el => el.classList.remove("oculta"));
+  mosaico.querySelectorAll(".oculta").forEach((el, idx) => {
+    el.classList.remove("oculta");
+    el.classList.add("revelar");
+    el.style.setProperty("--delay", ((idx % 3) * 70) + "ms");
+    requestAnimationFrame(() => el.classList.add("visivel"));
+  });
   maisBtn.parentElement.remove();
 };
 
@@ -365,7 +584,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
     e.target.querySelectorAll("b").forEach(b => b.style.width = (b.dataset.v / 5 * 100) + "%");
     io.disconnect();
   }
-}), {threshold: .4});
+}), {threshold: .35});
 io.observe(document.getElementById("barras"));
 
 /* Botão flutuante */
