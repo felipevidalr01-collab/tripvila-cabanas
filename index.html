@@ -21,295 +21,139 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --noite:#16241c;
-  --musgo:#253b2e;
-  --pinho:#3d5b48;
-  --bruma:#ece8df;
-  --papel:#f7f4ee;
-  --brasa:#d99642;
-  --texto:#1e2b23;
-  --suave:#5d6c62;
-  --serif:'Fraunces',Georgia,serif;
-  --sans:'Hanken Grotesk',system-ui,sans-serif;
-  --curva:cubic-bezier(.22,1,.36,1);
+  --floresta:#16261d; --musgo:#2f4a3a; --linho:#f3ece0; --luz:#faf6ee;
+  --mel:#e0953a; --mel2:#f0b565; --ouro:#f4e2b4; --texto:#2a2119; --suave:#6b5d4f;
+  --sombra:0 14px 36px rgba(90,60,30,.14);
+  --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:var(--sans);
-  color:var(--texto);
-  background:var(--papel);
-  line-height:1.68;
-  font-size:17px;
-  overflow-x:hidden;
-}
+body{font-family:var(--sans);color:var(--texto);background:var(--luz);line-height:1.65;font-size:17px}
 img{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+:focus-visible{outline:3px solid var(--mel);outline-offset:3px}
 .wrap{width:min(1120px,92%);margin-inline:auto}
-section{padding:clamp(68px,10vw,128px) 0}
-h2{
-  font-family:var(--serif);
-  font-weight:600;
-  font-size:clamp(2rem,4.4vw,3.1rem);
-  line-height:1.12;
-  margin-bottom:.65em;
-  max-width:18ch;
-}
+section{padding:clamp(60px,9vw,112px) 0}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.12;margin-bottom:.55em;max-width:20ch}
 p{max-width:60ch}
+.lead{font-size:1.1rem;color:var(--suave)}
 
-/* REVELAÇÃO SUAVE AO ROLAR */
-.revelar{
-  opacity:0;
-  transform:translateY(28px);
-  transition:opacity .85s var(--curva),transform .85s var(--curva);
-  transition-delay:var(--delay,0ms);
-  will-change:opacity,transform;
-}
-.revelar.visivel{
-  opacity:1;
-  transform:none;
-}
-
-.btn{
-  display:inline-block;
-  background:var(--brasa);
-  color:#1c1308;
-  font-weight:700;
-  padding:16px 32px;
-  border-radius:999px;
-  text-decoration:none;
-  box-shadow:0 8px 24px rgba(217,150,66,.22);
-  transition:transform .3s var(--curva),background .25s ease,box-shadow .3s var(--curva);
-}
-.btn:hover{
-  background:#e6a654;
-  transform:translateY(-3px);
-  box-shadow:0 14px 28px rgba(217,150,66,.3);
-}
-.btn.ghost{
-  background:rgba(247,244,238,.06);
-  color:#fff;
-  border:1.5px solid rgba(255,255,255,.45);
-  box-shadow:none;
-}
-.btn.ghost:hover{
-  background:rgba(255,255,255,.15);
-  border-color:rgba(255,255,255,.75);
-}
+.btn{display:inline-block;background:var(--mel);color:#22150a;font-weight:700;padding:16px 30px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 22px rgba(224,149,58,.35)}
+.btn:hover{background:var(--mel2);transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.22)}
 
 /* HERO */
-.hero{
-  position:relative;
-  min-height:100svh;
-  display:flex;
-  align-items:flex-end;
-  color:#fff;
-  background:var(--noite);
-  padding:0 0 clamp(44px,8vw,84px);
-  overflow:hidden;
-}
-.hero>img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  animation:zoom 16s var(--curva) both;
-}
-.hero::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-    180deg,
-    rgba(22,36,28,.35) 0%,
-    rgba(22,36,28,.14) 38%,
-    rgba(22,36,28,.9) 100%
-  );
-}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--floresta);padding:0 0 clamp(44px,8vw,84px);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 16s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 105%,rgba(224,149,58,.5),transparent 55%),linear-gradient(180deg,rgba(22,38,29,.4) 0%,rgba(22,38,29,.05) 38%,rgba(32,20,12,.82) 100%)}
 .hero .wrap{position:relative;z-index:2}
-.hero h1{
-  font-family:var(--serif);
-  font-weight:800;
-  font-size:clamp(3.4rem,13vw,9rem);
-  line-height:.92;
-  letter-spacing:-.03em;
-  animation:subir 1.05s .18s var(--curva) both;
-}
-.hero .sub{
-  font-size:clamp(1.1rem,2.4vw,1.5rem);
-  max-width:32ch;
-  margin:20px 0 32px;
-  color:rgba(255,255,255,.92);
-  animation:subir 1.05s .38s var(--curva) both;
-}
-.hero .acoes{
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-  animation:subir 1.05s .58s var(--curva) both;
-}
-.selos{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-  animation:subir .95s .05s var(--curva) both;
-}
-.selos span{
-  background:rgba(255,255,255,.15);
-  backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.16);
-  padding:7px 16px;
-  border-radius:999px;
-  font-size:.9rem;
-  font-weight:500;
-}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3.4rem,13vw,9rem);line-height:.92;letter-spacing:-.03em;animation:subir 1s .2s both}
+.hero .sub{font-family:var(--serif);font-size:clamp(1.25rem,2.8vw,1.8rem);line-height:1.3;max-width:24ch;margin:22px 0 30px;animation:subir 1s .45s both}
+.hero .acoes{display:flex;gap:14px;flex-wrap:wrap;animation:subir 1s .7s both}
+.selos{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;animation:subir 1s .1s both}
+.selos span{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:7px 15px;border-radius:999px;font-size:.9rem;font-weight:500}
 @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-@keyframes subir{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 
 /* FAIXA */
-.faixa{background:var(--noite);color:#fff;padding:28px 0;border-top:1px solid rgba(255,255,255,.06)}
-.faixa ul{list-style:none;display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between}
-.faixa li{font-weight:500;display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.94)}
-.faixa svg{width:22px;height:22px;stroke:var(--brasa);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.faixa{background:var(--floresta);color:#fff;padding:24px 0}
+.faixa ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;justify-content:space-between}
+.faixa li{font-weight:500;display:flex;align-items:center;gap:10px}
+svg.i{width:22px;height:22px;stroke:var(--mel);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* UM DIA NA CABANA */
+.dia-sec{background:linear-gradient(180deg,var(--luz),var(--linho))}
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-top:44px}
+.mom{border-radius:24px;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.mom img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--ouro)}
+.mom div{padding:24px 24px 28px;flex:1}
+.mom .hora{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;margin-bottom:10px}
+.mom h3{font-family:var(--serif);font-size:1.45rem;line-height:1.2;margin-bottom:8px}
+.mom.m1{background:var(--ouro)}
+.mom.m2{background:linear-gradient(160deg,#f6c47e,#e89c4b)}
+.mom.m3{background:linear-gradient(160deg,var(--musgo),var(--floresta));color:#fff}
+.mom.m3 .hora svg{stroke:var(--mel2)}
+.mom .hora svg{width:20px;height:20px;stroke:#7a4a12;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* GALERIA */
-.galeria-topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
-.mosaico{columns:3 260px;column-gap:16px}
-.mosaico button{
-  display:block;
-  width:100%;
-  margin:0 0 16px;
-  padding:0;
-  border:0;
-  background:var(--bruma);
-  border-radius:16px;
-  overflow:hidden;
-  cursor:zoom-in;
-  break-inside:avoid;
-  box-shadow:0 6px 20px rgba(22,36,28,.06);
-  transition:transform .45s var(--curva),box-shadow .45s var(--curva);
-}
-.mosaico button:hover{
-  transform:translateY(-4px);
-  box-shadow:0 14px 30px rgba(22,36,28,.12);
-}
-.mosaico img{width:100%;height:auto;transition:transform .65s var(--curva)}
-.mosaico button:hover img{transform:scale(1.04)}
+.galeria-topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.mosaico{columns:3 260px;column-gap:14px}
+.mosaico button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:var(--ouro);border-radius:18px;overflow:hidden;cursor:zoom-in;break-inside:avoid;box-shadow:0 6px 18px rgba(90,60,30,.1)}
+.mosaico img{width:100%;height:auto;transition:transform .5s}
+.mosaico button:hover img{transform:scale(1.05)}
 .mosaico button.oculta{display:none}
-.mais{text-align:center;margin-top:28px}
-.mais .btn{background:var(--musgo);color:#fff;cursor:pointer;border:0;box-shadow:0 8px 22px rgba(37,59,46,.18)}
-.mais .btn:hover{background:var(--pinho)}
+.mais{text-align:center;margin-top:24px}
+.mais .btn{background:var(--floresta);color:#fff;box-shadow:none}
+.mais .btn:hover{background:var(--musgo)}
 
-/* EXPERIÊNCIA */
-.exp{background:var(--bruma)}
-.exp .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(24px,4vw,52px);margin-top:46px}
-.exp .trio>div{
-  background:rgba(255,255,255,.55);
-  border-top:3px solid var(--brasa);
-  border-radius:0 0 16px 16px;
-  padding:22px 24px 26px;
-  box-shadow:0 6px 20px rgba(22,36,28,.04);
-}
-.exp h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:10px;line-height:1.2}
-.exp .trio p{color:var(--suave);font-size:.98rem}
+/* PARA QUEM */
+.quem{background:var(--linho)}
+.quem .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:38px}
+.quem .c{background:var(--luz);border-radius:22px;padding:28px;box-shadow:var(--sombra)}
+.quem .c svg{width:34px;height:34px;margin-bottom:14px}
+.quem h3{font-family:var(--serif);font-size:1.4rem;margin-bottom:8px;line-height:1.2}
 
 /* COMODIDADES */
-.coms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:34px;list-style:none}
-.coms li{
-  background:#fff;
-  border:1px solid #e1dcd1;
-  border-radius:14px;
-  padding:18px 20px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:500;
-  box-shadow:0 4px 14px rgba(22,36,28,.04);
-  transition:transform .35s var(--curva),border-color .3s ease;
-}
-.coms li:hover{transform:translateY(-3px);border-color:rgba(217,150,66,.55)}
-.coms svg{width:22px;height:22px;stroke:var(--pinho);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.coms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:30px;list-style:none}
+.coms li{background:var(--linho);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:12px;font-weight:500}
+.coms svg{stroke:var(--musgo)}
 
 /* AVALIAÇÕES */
-.aval{background:var(--noite);color:#fff}
-.aval .grade{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,84px);align-items:center}
-.nota{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,16vw,10rem);line-height:.9;color:var(--brasa)}
-.aval .pref{margin-top:16px;font-weight:500;color:rgba(255,255,255,.88)}
-.barras{display:grid;gap:15px}
-.barra{display:grid;grid-template-columns:155px 1fr 36px;gap:14px;align-items:center;font-size:.95rem}
+.aval{background:var(--floresta);color:#fff}
+.aval .grade{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:center}
+.nota{font-family:var(--serif);font-weight:800;font-size:clamp(5rem,16vw,10rem);line-height:.9;color:var(--mel2)}
+.aval .pref{margin-top:14px;font-weight:500}
+.barras{display:grid;gap:14px}
+.barra{display:grid;grid-template-columns:150px 1fr 36px;gap:14px;align-items:center;font-size:.95rem}
 .barra i{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
-.barra i b{display:block;height:100%;width:0;background:var(--brasa);border-radius:8px;transition:width 1.35s var(--curva)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
-.chips span{
-  border:1px solid rgba(255,255,255,.26);
-  background:rgba(255,255,255,.04);
-  padding:8px 16px;
-  border-radius:999px;
-  font-size:.92rem;
-}
+.barra i b{display:block;height:100%;width:0;background:var(--mel);border-radius:8px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.aval h3{font-family:var(--serif);font-size:1.4rem;margin:44px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;font-size:.92rem}
+.chips b{color:var(--mel2);margin-left:6px}
 
 /* ANFITRIÃO / LOCAL */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
-.duo>div:first-child p{color:var(--suave)}
-.card-host{
-  background:#fff;
-  border:1px solid #e1dcd1;
-  border-radius:20px;
-  padding:30px;
-  box-shadow:0 10px 28px rgba(22,36,28,.06);
-}
-.card-host h3{font-family:var(--serif);font-size:1.65rem;margin-bottom:8px}
-.card-host>p{color:var(--suave)}
-.card-host dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:18px;padding-top:16px;border-top:1px solid #ece8df}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+.card-host{background:var(--linho);border-radius:24px;padding:30px;box-shadow:var(--sombra)}
+.card-host h3{font-family:var(--serif);font-size:1.6rem;margin-bottom:6px}
+.card-host dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:16px}
 .card-host dt{color:var(--suave)}
 .card-host dd{font-weight:700}
+.bom{list-style:none;margin-top:22px;display:grid;gap:10px}
+.bom li{display:flex;gap:10px;align-items:flex-start}
+.bom svg{margin-top:3px}
 
 /* CTA FINAL */
 .final{position:relative;color:#fff;text-align:center;background:var(--musgo);overflow:hidden}
-.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24}
-.final .wrap{position:relative}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(224,149,58,.45),transparent 60%)}
+.final .wrap{position:relative;z-index:2}
 .final h2{margin-inline:auto;max-width:16ch}
-.final p{margin:0 auto 32px;color:rgba(255,255,255,.9)}
-footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padding:28px 0 92px;text-align:center}
+.final p{margin:0 auto 30px}
+footer{background:var(--floresta);color:rgba(255,255,255,.6);font-size:.85rem;padding:26px 0 90px;text-align:center}
 
 /* FLUTUANTE */
-.flutua{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-  z-index:50;
-  box-shadow:0 12px 30px rgba(0,0,0,.32);
-  opacity:0;
-  pointer-events:none;
-  transform:translateY(20px);
-  transition:opacity .35s var(--curva),transform .35s var(--curva),background .25s ease;
-}
+.flutua{position:fixed;right:16px;bottom:16px;z-index:50;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
 .flutua.on{opacity:1;pointer-events:auto;transform:none}
-.flutua.on:hover{transform:translateY(-3px)}
 
 /* LIGHTBOX */
-.lb{position:fixed;inset:0;background:rgba(12,20,15,.95);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb{position:fixed;inset:0;background:rgba(14,10,6,.96);z-index:100;display:none;align-items:center;justify-content:center;touch-action:pan-y}
 .lb.on{display:flex}
-.lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer;transition:background .2s}
+.lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:6px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
 .lb button:hover{background:rgba(255,255,255,.25)}
 .lb .x{top:16px;right:16px}.lb .p{left:14px;top:50%}.lb .n{right:14px;top:50%}
-.lb .cont{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem;opacity:.82}
+.lb .cont{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:.9rem;opacity:.8}
 
 @media(max-width:760px){
   .aval .grade,.duo{grid-template-columns:1fr}
   .barra{grid-template-columns:120px 1fr 34px}
-  .mosaico{columns:2 140px;column-gap:12px}
-  .mosaico button{margin-bottom:12px;border-radius:12px}
+  .mosaico{columns:2 140px;column-gap:10px}
+  .mosaico button{margin-bottom:10px;border-radius:12px}
   .lb .p,.lb .n{top:auto;bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .revelar{opacity:1!important;transform:none!important}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -318,12 +162,12 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 <header class="hero">
   <img id="heroImg" src="" alt="Cabana Lírio com vista para a serra de Poços de Caldas">
   <div class="wrap">
-    <div class="selos"><span>★ 4,81 no Airbnb</span><span>Superhost</span><span>Café incluso</span></div>
+    <div class="selos"><span>★ 4,81 no Airbnb</span><span>Superhost</span><span>Café da manhã incluso</span></div>
     <h1>Cabana<br>Lírio</h1>
-    <p class="sub">Banheira SPA, rede na varanda e dias calmos no alto da serra em Poços de Caldas.</p>
+    <p class="sub">Um canto da serra para respirar fundo e ir mais devagar.</p>
     <div class="acoes">
-      <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
-      <a class="btn ghost" href="#galeria">Explorar a cabana</a>
+      <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Quero me hospedar</a>
+      <a class="btn ghost" href="#dia">Como é um dia aqui</a>
     </div>
   </div>
 </header>
@@ -332,48 +176,81 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 <div class="faixa">
   <div class="wrap">
     <ul>
-      <li class="revelar" style="--delay:0ms"><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Hidromassagem</li>
-      <li class="revelar" style="--delay:70ms"><svg viewBox="0 0 24 24"><path d="m3 19 6-10 4 6 3-4 5 8z"/></svg>Vista da serra</li>
-      <li class="revelar" style="--delay:140ms"><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2"/></svg>Café incluso</li>
-      <li class="revelar" style="--delay:210ms"><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita pets</li>
-      <li class="revelar" style="--delay:280ms"><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>Wi-Fi</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Banheira SPA</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="m3 19 6-10 4 6 3-4 5 8z"/></svg>Vista da serra</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2"/></svg>Café incluso</li>
+      <li><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita pets</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>Wi-Fi</li>
     </ul>
   </div>
 </div>
 
-<!-- ===== GALERIA ===== -->
-<section id="galeria">
+<!-- ===== UM DIA NA CABANA ===== -->
+<section class="dia-sec" id="dia">
   <div class="wrap">
-    <div class="galeria-topo revelar">
-      <div>
-        <h2>Sinta o clima antes de chegar</h2>
-        <p style="color:var(--suave)">Cada cantinho foi pensado para desacelerar. Toque em qualquer foto para ampliar.</p>
-      </div>
+    <h2>Imagine o seu dia na Lírio</h2>
+    <p class="lead">Sem pressa, sem relógio. A cabana é para duas pessoas e foi feita para o tempo render mais.</p>
+    <div class="dia">
+      <article class="mom m1">
+        <img id="diaManha" alt="Manhã na Cabana Lírio" loading="lazy">
+        <div>
+          <span class="hora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Manhã</span>
+          <h3>Café na rede, com a serra à frente</h3>
+          <p>O café da manhã já está incluso. Leve a xícara para a rede e deixe a vista abrir o dia.</p>
+        </div>
+      </article>
+      <article class="mom m2">
+        <img id="diaTarde" alt="Tarde na Cabana Lírio" loading="lazy">
+        <div>
+          <span class="hora"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 9.5 6.6 11.6M19.5 9.5l-2.1 2.1"/></svg>Tarde</span>
+          <h3>Almoço sem pressa e tempo ao ar livre</h3>
+          <p>Cozinha completa para preparar o que você gosta e uma ampla área externa para estender a tarde.</p>
+        </div>
+      </article>
+      <article class="mom m3">
+        <img id="diaNoite" alt="Noite na Cabana Lírio" loading="lazy">
+        <div>
+          <span class="hora"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Noite</span>
+          <h3>Banheira SPA e o silêncio da serra</h3>
+          <p>Quando escurece, a hidromassagem esquenta a noite. Um lugar de paz e tranquilidade, como os hóspedes descrevem.</p>
+        </div>
+      </article>
     </div>
-    <div class="mosaico" id="mosaico"></div>
-    <div class="mais revelar"><button class="btn" id="maisBtn" type="button">Mostrar todas as 23 fotos</button></div>
   </div>
 </section>
 
-<!-- ===== EXPERIÊNCIA ===== -->
-<section class="exp">
+<!-- ===== GALERIA ===== -->
+<section id="galeria">
   <div class="wrap">
-    <div class="revelar">
-      <h2>Um refúgio acolhedor no alto da serra</h2>
-      <p style="color:var(--suave)">A cabana fica a 13 km do centro de Poços de Caldas, com acesso todo asfaltado. Perto o bastante para passear na cidade, longe o bastante para ouvir a brisa e o silêncio.</p>
+    <div class="galeria-topo">
+      <h2>Dê uma espiada por dentro</h2>
+      <p class="lead">Toque em qualquer foto para ampliar.</p>
     </div>
+    <div class="mosaico" id="mosaico"></div>
+    <div class="mais"><button class="btn" id="maisBtn" type="button">Mostrar todas as 23 fotos</button></div>
+  </div>
+</section>
+
+<!-- ===== PARA QUEM ===== -->
+<section class="quem">
+  <div class="wrap">
+    <h2>Pensada para quem quer ficar bem</h2>
+    <p class="lead">A Lírio recebe até 2 hóspedes, com cama queen, e combina com vários jeitos de viajar.</p>
     <div class="trio">
-      <div class="revelar" style="--delay:60ms">
-        <h3>Banheira SPA com vista</h3>
-        <p>Termine o dia na hidromassagem olhando para a serra ou estenda-se na rede enquanto a luz da tarde muda.</p>
+      <div class="c">
+        <svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <h3>Escapada a dois</h3>
+        <p>Hidromassagem, rede e silêncio. Ótimo para comemorar uma data ou só desligar juntos.</p>
       </div>
-      <div class="revelar" style="--delay:160ms">
-        <h3>Conforto que abraça</h3>
-        <p>Ambiente integrado, cama queen aconchegante, ar-condicionado e área externa convidativa para ficar sem pressa.</p>
+      <div class="c">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>
+        <h3>Com o seu pet</h3>
+        <p>A cabana aceita animais, então o companheiro também aproveita a serra com você.</p>
       </div>
-      <div class="revelar" style="--delay:260ms">
-        <h3>Manhãs com café incluso</h3>
-        <p>Cozinha equipada para preparar o que você gosta e começar o dia com o café da manhã da casa.</p>
+      <div class="c">
+        <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>
+        <h3>Trabalho com vista</h3>
+        <p>Espaço de trabalho exclusivo e Wi-Fi para esticar a estadia sem perder o ritmo.</p>
       </div>
     </div>
   </div>
@@ -382,20 +259,17 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 <!-- ===== COMODIDADES ===== -->
 <section>
   <div class="wrap">
-    <div class="revelar">
-      <h2>Tudo pronto para te receber</h2>
-      <p style="color:var(--suave)">Detalhes práticos e acolhedores para você aproveitar cada hora da estadia.</p>
-    </div>
+    <h2>Tudo à mão para você relaxar</h2>
     <ul class="coms">
-      <li class="revelar" style="--delay:30ms"><svg viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Banheira de hidromassagem</li>
-      <li class="revelar" style="--delay:60ms"><svg viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg>Cozinha completa</li>
-      <li class="revelar" style="--delay:90ms"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7 5 17"/></svg>Ar-condicionado</li>
-      <li class="revelar" style="--delay:120ms"><svg viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>Wi-Fi</li>
-      <li class="revelar" style="--delay:150ms"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Espaço de trabalho</li>
-      <li class="revelar" style="--delay:180ms"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3l4 3 4-3"/></svg>TV</li>
-      <li class="revelar" style="--delay:210ms"><svg viewBox="0 0 24 24"><path d="M4 16V8l2-3h12l2 3v8zM4 16v3M20 16v3M8 12h.01M16 12h.01"/></svg>Estacionamento gratuito</li>
-      <li class="revelar" style="--delay:240ms"><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita animais</li>
-      <li class="revelar" style="--delay:270ms"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Câmeras na área externa</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M5 12v3a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-3M7 12V6a2 2 0 0 1 4 0"/></svg>Banheira de hidromassagem</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M5 8h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/></svg>Cozinha completa</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7 5 17"/></svg>Ar-condicionado</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M2 9a16 16 0 0 1 20 0M5.5 12.5a11 11 0 0 1 13 0M9 16a6 6 0 0 1 6 0"/></svg>Wi-Fi</li>
+      <li><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Espaço de trabalho</li>
+      <li><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3l4 3 4-3"/></svg>TV</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M4 16V8l2-3h12l2 3v8zM4 16v3M20 16v3M8 12h.01M16 12h.01"/></svg>Estacionamento gratuito</li>
+      <li><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 1-2 1-4 1-4-1z"/></svg>Aceita animais</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Câmeras na área externa</li>
     </ul>
   </div>
 </section>
@@ -404,11 +278,11 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 <section class="aval">
   <div class="wrap">
     <div class="grade">
-      <div class="revelar">
+      <div>
         <div class="nota">4,81</div>
-        <p class="pref">de 5, em 37 avaliações. Preferido dos hóspedes no Airbnb.</p>
+        <p class="pref">de 5, em 37 avaliações de hóspedes. Preferido dos hóspedes no Airbnb.</p>
       </div>
-      <div class="barras revelar" style="--delay:120ms" id="barras">
+      <div class="barras" id="barras">
         <div class="barra"><span>Limpeza</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
         <div class="barra"><span>Exatidão do anúncio</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
         <div class="barra"><span>Check-in</span><i><b data-v="4.9"></b></i><span>4,9</span></div>
@@ -417,25 +291,32 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
         <div class="barra"><span>Custo-benefício</span><i><b data-v="4.8"></b></i><span>4,8</span></div>
       </div>
     </div>
-    <div class="chips revelar" style="--delay:220ms">
-      <span>Hospitalidade</span><span>Limpeza</span><span>Espaço interno</span><span>Conforto</span><span>Vista</span><span>Cozinha</span><span>Café da manhã</span>
+    <h3>O que os hóspedes mais comentam</h3>
+    <div class="chips">
+      <span>Hospitalidade<b>19</b></span><span>Limpeza<b>15</b></span><span>Espaço interno<b>11</b></span><span>Conforto<b>11</b></span><span>Vista<b>9</b></span><span>Exatidão do anúncio<b>7</b></span><span>Cozinha<b>4</b></span><span>Café da manhã<b>3</b></span><span>Pets<b>3</b></span>
     </div>
   </div>
 </section>
 
-<!-- ===== LOCAL + ANFITRIÃO ===== -->
+<!-- ===== ANFITRIÃO + LOCAL ===== -->
 <section>
   <div class="wrap duo">
-    <div class="revelar">
-      <h2>Onde você estará</h2>
-      <p>No alto das serras de Poços de Caldas, em Minas Gerais, a cerca de 13 km do centro. A localização exata é enviada pelo Airbnb depois da reserva confirmada.</p>
+    <div>
+      <h2>Quem recebe você</h2>
+      <p>Rogerio e Talita cuidam da cabana e das pessoas que passam por ela. Hospitalidade é o assunto que mais aparece nas avaliações, e a resposta costuma chegar em até 1 hora.</p>
+      <ul class="bom">
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>No alto das serras de Poços de Caldas, a cerca de 13 km do centro</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Acesso todo asfaltado e estacionamento gratuito no local</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>A localização exata chega pelo Airbnb depois da reserva confirmada</li>
+      </ul>
     </div>
-    <div class="card-host revelar" style="--delay:140ms">
-      <h3>Anfitrião: Rogerio</h3>
-      <p>Superhost com 6 anos de hospedagem, junto da coanfitriã Talita.</p>
+    <div class="card-host">
+      <h3>Rogerio, Superhost</h3>
+      <p>6 anos de hospedagem, com a coanfitriã Talita.</p>
       <dl>
         <dt>Avaliação média</dt><dd>4,94 de 5</dd>
-        <dt>Resposta</dt><dd>Em até 1 hora</dd>
+        <dt>Taxa de resposta</dt><dd>100%</dd>
+        <dt>Responde em</dt><dd>Até 1 hora</dd>
         <dt>Idiomas</dt><dd>Português e inglês</dd>
       </dl>
     </div>
@@ -445,16 +326,16 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 <!-- ===== CTA FINAL ===== -->
 <section class="final">
   <img id="finalImg" src="" alt="" aria-hidden="true">
-  <div class="wrap revelar">
-    <h2>Sua escapada na serra começa aqui</h2>
-    <p>Escolha as datas no Airbnb e veja o preço exato para o seu período.</p>
-    <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Ver datas e preços no Airbnb</a>
+  <div class="wrap">
+    <h2>A serra espera por você</h2>
+    <p>Veja as datas livres e o valor exato no Airbnb. Reserva e pagamento ficam protegidos pela plataforma.</p>
+    <a class="btn" href="#" data-airbnb target="_blank" rel="noopener">Ver datas e preços</a>
   </div>
 </section>
 
 <footer><div class="wrap">Cabana Lírio · TripVila · Poços de Caldas, MG. Reservas e pagamentos feitos pelo Airbnb.</div></footer>
 
-<a class="btn flutua" id="flutua" href="#" data-airbnb target="_blank" rel="noopener">Reservar no Airbnb</a>
+<a class="btn flutua" id="flutua" href="#" data-airbnb target="_blank" rel="noopener">Quero me hospedar</a>
 
 <!-- ===== LIGHTBOX ===== -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
@@ -472,11 +353,18 @@ footer{background:var(--noite);color:rgba(255,255,255,.62);font-size:.85rem;padd
 const LINK_AIRBNB = "https://www.airbnb.com.br/rooms/1587810535744736322";
 
 const PASTA = "fotos/";
-const PREFIXO = "Lirio ";          // arquivos: "Lirio 1", "Lirio 2" ... "Lirio 23" (e favicon.jpg em fotos/)
+const PREFIXO = "Lirio ";          // arquivos: "Lirio 1" ... "Lirio 23" (e favicon.jpg em fotos/)
 const TOTAL = 23;
-const EXT_PADRAO = "avif";          // a maioria é .avif
+const EXT_PADRAO = "avif";
 const EXTRAS = { 5: ["jpeg", "jpg"], 16: ["webp"] }; // exceções por número
 const TALVEZ = ["avif", "webp", "jpeg", "jpg", "png"];
+
+// Qual foto aparece em cada momento do dia (número do arquivo "Lirio N").
+// Escolha uma foto que combine: café/rede/vista, cozinha/área externa, banheira.
+const FOTO_DIA = { manha: 3, tarde: 7, noite: 11 };
+
+const VISIVEIS_INICIO = 9;
+/* ===================================================== */
 
 function candidatos(n){
   const primeiro = EXTRAS[n] || [EXT_PADRAO];
@@ -495,25 +383,13 @@ function carregar(img, n, aoFalhar){
   img.src = c[0]; FOTOS[n - 1] = c[0];
 }
 
-const VISIVEIS_INICIO = 9;
-/* ===================================================== */
-
 document.querySelectorAll("[data-airbnb]").forEach(a => a.href = LINK_AIRBNB);
 
 carregar(document.getElementById("heroImg"), 1);
 carregar(document.getElementById("finalImg"), 5);
-
-/* Observador para revelar elementos ao rolar */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visivel");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-document.querySelectorAll(".revelar").forEach((el) => revealObserver.observe(el));
+carregar(document.getElementById("diaManha"), FOTO_DIA.manha, () => document.getElementById("diaManha").remove());
+carregar(document.getElementById("diaTarde"), FOTO_DIA.tarde, () => document.getElementById("diaTarde").remove());
+carregar(document.getElementById("diaNoite"), FOTO_DIA.noite, () => document.getElementById("diaNoite").remove());
 
 /* Galeria */
 const mosaico = document.getElementById("mosaico");
@@ -521,30 +397,18 @@ FOTOS.forEach((src, i) => {
   const b = document.createElement("button");
   b.type = "button";
   b.setAttribute("aria-label", "Ampliar foto " + (i + 1) + " de " + FOTOS.length);
-  if (i >= VISIVEIS_INICIO) {
-    b.classList.add("oculta");
-  } else {
-    b.classList.add("revelar");
-    b.style.setProperty("--delay", ((i % 3) * 80) + "ms");
-  }
+  if (i >= VISIVEIS_INICIO) b.classList.add("oculta");
   const img = new Image();
   img.loading = "lazy"; img.alt = "Cabana Lírio, foto " + (i + 1);
   carregar(img, i + 1, () => b.remove());
   b.appendChild(img);
   b.onclick = () => abrir(i);
   mosaico.appendChild(b);
-  if (i < VISIVEIS_INICIO) revealObserver.observe(b);
 });
-
 const maisBtn = document.getElementById("maisBtn");
 if (FOTOS.length <= VISIVEIS_INICIO) maisBtn.parentElement.remove();
 maisBtn.onclick = () => {
-  mosaico.querySelectorAll(".oculta").forEach((el, idx) => {
-    el.classList.remove("oculta");
-    el.classList.add("revelar");
-    el.style.setProperty("--delay", ((idx % 3) * 70) + "ms");
-    requestAnimationFrame(() => el.classList.add("visivel"));
-  });
+  mosaico.querySelectorAll(".oculta").forEach(el => el.classList.remove("oculta"));
   maisBtn.parentElement.remove();
 };
 
@@ -584,7 +448,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
     e.target.querySelectorAll("b").forEach(b => b.style.width = (b.dataset.v / 5 * 100) + "%");
     io.disconnect();
   }
-}), {threshold: .35});
+}), {threshold: .4});
 io.observe(document.getElementById("barras"));
 
 /* Botão flutuante */
